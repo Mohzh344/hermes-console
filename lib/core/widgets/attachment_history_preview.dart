@@ -416,7 +416,7 @@ class _TextBytesPreview extends StatelessWidget {
           borderRadius: BorderRadius.circular(14),
         ),
         child: Align(
-          alignment: Alignment.topLeft,
+          alignment: AlignmentDirectional.topStart,
           child: SelectionArea(
             child: Text(
               text,

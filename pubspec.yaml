@@ -211,3 +211,15 @@ flutter:
     - family: JetBrainsMono
       fonts:
         - asset: assets/fonts/JetBrainsMono.ttf
+    # Fallback para glifos árabes: Inter/Montserrat/Nunito no los cubren, y
+    # sin este fallback cada glifo cae a la fuente del sistema (tipografía
+    # mezclada). Plex Sans Arabic combina con Inter.
+    - family: PlexSansArabic
+      fonts:
+        - asset: assets/fonts/IBMPlexSansArabic-Regular.ttf
+        - asset: assets/fonts/IBMPlexSansArabic-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/IBMPlexSansArabic-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/IBMPlexSansArabic-Bold.ttf
+          weight: 700

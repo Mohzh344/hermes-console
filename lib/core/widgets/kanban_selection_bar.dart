@@ -59,7 +59,7 @@ class KanbanSelectionBar extends StatelessWidget {
                 crossAxisAlignment: WrapCrossAlignment.center,
                 children: [
                   Padding(
-                    padding: const EdgeInsets.only(right: HermesSpace.x2),
+                    padding: const EdgeInsetsDirectional.only(end: HermesSpace.x2),
                     child: Text(
                       s.kanbanSkinSelected(count),
                       style: TextStyle(

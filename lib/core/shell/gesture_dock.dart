@@ -554,11 +554,10 @@ class _GestureDockState extends State<GestureDock>
                       ignoring: hidden,
                       child: _buildBar(context, layout, _c.value),
                     ),
-                  ),
-                ),
-                Positioned(
-                  left: 0,
-                  right: 0,
+                  )),
+                PositionedDirectional(
+                  start: 0,
+                  end: 0,
                   bottom: handleBottom,
                   child: Center(
                     child: KeyedSubtree(
@@ -1159,10 +1158,10 @@ class _AttentionDot extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = Theme.of(context).hermes;
     Widget dot() => needsYou()
-        ? Positioned(
+        ? PositionedDirectional(
             top: 7,
-            left: 0,
-            right: 0,
+            start: 0,
+            end: 0,
             child: Center(
               child: Transform.translate(
                 offset: const Offset(12, 0),
@@ -1258,7 +1257,6 @@ class _ShortcutPopover extends StatelessWidget {
             ],
           ),
         ),
-      ),
-    );
+      ));
   }
 }

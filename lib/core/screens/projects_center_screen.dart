@@ -811,7 +811,7 @@ class _ProjectsCenterScreenState extends State<ProjectsCenterScreen> {
           Padding(
             padding: const EdgeInsets.fromLTRB(8, 8, 8, 0),
             child: Align(
-              alignment: Alignment.centerLeft,
+              alignment: AlignmentDirectional.centerStart,
               child: TextButton(
                 key: const ValueKey('pj1215-toggle-hidden'),
                 onPressed: () => setState(() => _showHidden = !_showHidden),

@@ -129,7 +129,7 @@ class _HermesFormPageState extends State<HermesFormPage> {
           ),
           actions: [
             Padding(
-              padding: const EdgeInsets.only(right: 10),
+              padding: const EdgeInsetsDirectional.only(end: 10),
               child: FilledButton(
                 key: widget.submitKey,
                 onPressed: widget.busy ? null : widget.onSubmit,
@@ -216,7 +216,7 @@ class HermesFormSection extends StatelessWidget {
         children: [
           if (label != null)
             Padding(
-              padding: const EdgeInsets.only(left: 4, bottom: 6),
+              padding: const EdgeInsetsDirectional.only(start: 4, bottom: 6),
               child: Text(
                 label!,
                 style: TextStyle(
@@ -229,7 +229,7 @@ class HermesFormSection extends StatelessWidget {
           child,
           if (help != null)
             Padding(
-              padding: const EdgeInsets.only(left: 4, top: 6),
+              padding: const EdgeInsetsDirectional.only(start: 4, top: 6),
               child: Text(
                 help!,
                 style: TextStyle(

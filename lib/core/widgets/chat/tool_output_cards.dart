@@ -387,7 +387,7 @@ class _FileDiffBodyState extends State<FileDiffBody> {
         ),
         if (remaining > 0)
           Align(
-            alignment: Alignment.centerLeft,
+            alignment: AlignmentDirectional.centerStart,
             child: TextButton(
               key: const ValueKey('file-diff-show-more'),
               onPressed: () => setState(() => _shown += fileDiffPageLines * 2),

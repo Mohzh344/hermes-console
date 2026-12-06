@@ -373,7 +373,7 @@ class _PinnedLeft extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Align(
-      alignment: Alignment.centerLeft,
+      alignment: AlignmentDirectional.centerStart,
       child: AnimatedBuilder(
         animation: horizontal,
         builder: (context, child) => Transform.translate(

@@ -834,9 +834,9 @@ class ConsoleComposer extends StatelessWidget {
                         children: [
                           surface,
                           if (hint != null)
-                            Positioned(
-                              left: 0,
-                              right: 0,
+                            PositionedDirectional(
+                              start: 0,
+                              end: 0,
                               bottom: -hint.height - _voiceDockHintGap,
                               height: hint.height,
                               child: IgnorePointer(
@@ -1123,10 +1123,10 @@ class _ConsoleComposerPaletteOverlayState
     return LayoutBuilder(
       builder: (context, constraints) => OverlayPortal(
         controller: _controller,
-        overlayChildBuilder: (context) => Positioned(
+        overlayChildBuilder: (context) => PositionedDirectional(
           top: 0,
-          left: 0,
-          right: 0,
+          start: 0,
+          end: 0,
           child: CompositedTransformFollower(
             link: _link,
             showWhenUnlinked: false,

@@ -1348,8 +1348,8 @@ class _MascotOverlayState extends State<MascotOverlay>
                     ),
                   ),
                   if (count > 0)
-                    Positioned(
-                      right: -2,
+                    PositionedDirectional(
+                      end: -2,
                       top: -2,
                       child: _Badge(count: count, color: colors.warning),
                     ),
@@ -1459,7 +1459,7 @@ class _MascotOverlayState extends State<MascotOverlay>
       top: above ? null : pos.dy + _size + tail + 4,
       bottom: above ? _screen.height - pos.dy + tail + 4 : null,
       child: Align(
-        alignment: fromRight ? Alignment.centerRight : Alignment.centerLeft,
+        alignment: fromRight ? AlignmentDirectional.centerEnd : AlignmentDirectional.centerStart,
         child: IntrinsicWidth(
           child: ConstrainedBox(
             constraints: const BoxConstraints(minWidth: 132),
@@ -1496,8 +1496,7 @@ class _MascotOverlayState extends State<MascotOverlay>
             ),
           ),
         ),
-      ),
-    );
+      ));
   }
 
   Widget _pill(

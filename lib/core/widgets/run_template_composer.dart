@@ -520,7 +520,7 @@ class _TemplateEditorState extends State<_TemplateEditor> {
         if (editing) ...[
           const SizedBox(height: 24),
           Align(
-            alignment: Alignment.centerLeft,
+            alignment: AlignmentDirectional.centerStart,
             child: TextButton.icon(
               key: const ValueKey('run-template-editor-delete'),
               onPressed: () => Navigator.of(context).pop(

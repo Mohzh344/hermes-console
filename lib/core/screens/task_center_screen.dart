@@ -237,7 +237,7 @@ class _TaskCenterScreenState extends State<TaskCenterScreen> {
           background: Container(
             margin: const EdgeInsets.only(bottom: 8),
             padding: const EdgeInsets.symmetric(horizontal: 18),
-            alignment: Alignment.centerRight,
+            alignment: AlignmentDirectional.centerEnd,
             decoration: BoxDecoration(
               color: colors.error.withValues(alpha: 0.18),
               borderRadius: BorderRadius.circular(12),

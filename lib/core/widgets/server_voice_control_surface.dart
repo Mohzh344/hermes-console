@@ -648,7 +648,7 @@ class _ServerVoiceControlSurfaceState extends State<ServerVoiceControlSurface> {
                 children: [
                   summary,
                   const SizedBox(height: 4),
-                  Align(alignment: Alignment.centerLeft, child: action),
+                  Align(alignment: AlignmentDirectional.centerStart, child: action),
                 ],
               );
             }
@@ -733,7 +733,7 @@ class _ServerVoiceControlSurfaceState extends State<ServerVoiceControlSurface> {
                   summary,
                   if (canEdit) ...[
                     const SizedBox(height: 4),
-                    Align(alignment: Alignment.centerLeft, child: action),
+                    Align(alignment: AlignmentDirectional.centerStart, child: action),
                   ],
                 ],
               );

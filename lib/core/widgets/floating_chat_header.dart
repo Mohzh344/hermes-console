@@ -420,8 +420,7 @@ class FloatingChatHeader extends StatelessWidget {
                   const SizedBox(width: pairGap),
                   side(trailing),
                 ],
-              ),
-            ),
+              )),
           LayoutBuilder(
             builder: (context, constraints) {
               final centred =
@@ -674,8 +673,8 @@ class FloatingHeaderButton extends StatelessWidget {
             HermesGlassPiece(shape: const CircleBorder(), child: face),
             button,
             if (more != null && showLongPressIndicator)
-              PositionedDirectional(
-                end: HermesSpace.x2,
+              Positioned(
+                right: HermesSpace.x2,
                 bottom: HermesSpace.x2,
                 child: IgnorePointer(
                   child: Icon(
@@ -684,8 +683,7 @@ class FloatingHeaderButton extends StatelessWidget {
                     size: HermesSpace.x3,
                     color: on ? colors.accentText : chrome.mutedInk,
                   ),
-                ),
-              ),
+                )),
           ],
         ),
       ),

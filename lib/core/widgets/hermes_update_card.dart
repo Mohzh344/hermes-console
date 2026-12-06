@@ -212,7 +212,7 @@ class HermesUpdateCard extends StatelessWidget {
                   onConfigureDashboard != null) ...[
                 const SizedBox(height: 6),
                 Align(
-                  alignment: Alignment.centerLeft,
+                  alignment: AlignmentDirectional.centerStart,
                   child: TextButton.icon(
                     key: const Key('hermes_update_configure_dashboard'),
                     onPressed: busy ? null : onConfigureDashboard,

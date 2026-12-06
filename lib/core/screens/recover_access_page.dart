@@ -73,7 +73,7 @@ class _RecoverAccessPageState extends State<RecoverAccessPage> {
         const SizedBox(height: HermesSpace.x2),
         CommandBlock(command, key: const ValueKey('recover-access-command')),
         Align(
-          alignment: Alignment.centerLeft,
+          alignment: AlignmentDirectional.centerStart,
           child: TextButton.icon(
             key: const ValueKey('recover-access-send'),
             onPressed: () => unawaited(_send(command)),
@@ -84,7 +84,7 @@ class _RecoverAccessPageState extends State<RecoverAccessPage> {
         const SizedBox(height: HermesSpace.x3),
         Text(s.onb2RecoverAfter, style: support),
         Align(
-          alignment: Alignment.centerLeft,
+          alignment: AlignmentDirectional.centerStart,
           child: TextButton(
             key: const ValueKey('recover-access-other'),
             onPressed: () => unawaited(showDashboardPasswordHelp(context)),

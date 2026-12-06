@@ -29,7 +29,7 @@ class SpringIn extends StatefulWidget {
     required this.animate,
     this.scaleFrom = 1,
     this.rise = 14,
-    this.alignment = Alignment.centerLeft,
+    this.alignment = AlignmentDirectional.centerStart,
     super.key,
   });
 

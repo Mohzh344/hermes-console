@@ -26,9 +26,9 @@ class ChatMessageFrame extends StatelessWidget {
     this.selectable = true,
     this.selectionIdentity,
     this.askable = false,
-    this.padding = const EdgeInsets.only(
-      left: 12,
-      right: 16,
+    this.padding = const EdgeInsetsDirectional.only(
+      start: 12,
+      end: 16,
       top: 11,
       bottom: 3,
     ),
@@ -135,7 +135,7 @@ class ChatMessageTimestamp extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = Theme.of(context).hermes;
     return Padding(
-      padding: const EdgeInsets.only(top: 3, left: 4, right: 4),
+      padding: const EdgeInsetsDirectional.only(top: 3, start: 4, end: 4),
       child: Text(
         value,
         // A-202 (spec 028): timestamps en mono (§8/§3); A-112: textSecondary

@@ -165,7 +165,7 @@ class GeneratedImageCard extends StatelessWidget {
     if (ImageStackScope.maybeOf(context) != null) return Center(child: child);
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 5),
-      child: Align(alignment: Alignment.centerLeft, child: child),
+      child: Align(alignment: AlignmentDirectional.centerStart, child: child),
     );
   }
 
@@ -235,9 +235,9 @@ class GeneratedImageCard extends StatelessWidget {
                     ),
                   ),
                   if (stack == null)
-                    Positioned(
+                    PositionedDirectional(
                       top: 8,
-                      right: 8,
+                      end: 8,
                       child: IgnorePointer(
                         child: Container(
                           key: const ValueKey('generated-image-expand'),
@@ -338,7 +338,7 @@ class GeneratedImageFrame extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 5),
       child: Align(
-        alignment: Alignment.centerLeft,
+        alignment: AlignmentDirectional.centerStart,
         child: LayoutBuilder(
           builder: (context, constraints) => builder(
             generatedImageBoxSize(

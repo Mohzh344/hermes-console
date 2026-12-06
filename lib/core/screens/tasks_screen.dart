@@ -1561,8 +1561,8 @@ class _TasksScreenState extends State<TasksScreen> with WidgetsBindingObserver {
         itemBuilder: (context, index) {
           final group = groups[index];
           return Padding(
-            padding: EdgeInsets.only(
-              right: index == groups.length - 1 ? 0 : HermesSpace.x3,
+            padding: EdgeInsetsDirectional.only(
+              end: index == groups.length - 1 ? 0 : HermesSpace.x3,
             ),
             child: _BoardColumn(
               colors: colors,
@@ -1838,8 +1838,7 @@ class _TasksScreenState extends State<TasksScreen> with WidgetsBindingObserver {
                 onArchive: () => _bulkArchive(selected),
                 onDelete: () => _bulkDelete(selected),
                 onClose: _toggleSelecting,
-              ),
-            ),
+              )),
         ],
       ),
     );
@@ -1923,8 +1922,8 @@ class _TasksScreenState extends State<TasksScreen> with WidgetsBindingObserver {
           final column = columns[index];
           final style = kanbanColumnStyle(colors, s, column.name);
           return Padding(
-            padding: EdgeInsets.only(
-              right: index == columns.length - 1 ? 0 : HermesSpace.x3,
+            padding: EdgeInsetsDirectional.only(
+              end: index == columns.length - 1 ? 0 : HermesSpace.x3,
             ),
             child: _SkinBoardColumn(
               column: column,
@@ -2299,7 +2298,7 @@ class _TasksScreenState extends State<TasksScreen> with WidgetsBindingObserver {
           Padding(
             padding: const EdgeInsets.fromLTRB(18, HermesSpace.x4, 18, 6),
             child: Align(
-              alignment: Alignment.centerLeft,
+              alignment: AlignmentDirectional.centerStart,
               child: Text(
                 s.kanbanMove,
                 style: TextStyle(
@@ -3952,7 +3951,7 @@ class _TaskListGroupCard extends StatelessWidget {
             for (var i = 0; i < group.tasks.length; i++) ...[
               if (i > 0)
                 Padding(
-                  padding: const EdgeInsets.only(left: HermesSpace.x4),
+                  padding: const EdgeInsetsDirectional.only(start: HermesSpace.x4),
                   child: Divider(
                     height: 1,
                     thickness: 1,

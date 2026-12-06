@@ -104,16 +104,16 @@ class _ConstellationScreenState extends State<ConstellationScreen> {
       body: Stack(
         children: [
           Positioned.fill(child: _buildBody(s, graph)),
-          Positioned(
+          PositionedDirectional(
             top: 0,
-            left: 0,
-            right: 0,
+            start: 0,
+            end: 0,
             child: SafeArea(bottom: false, child: _buildTopBar(s, graph)),
           ),
           if (graph != null && !graph.isEmpty)
-            Positioned(
-              left: 0,
-              right: 0,
+            PositionedDirectional(
+              start: 0,
+              end: 0,
               bottom: 0,
               child: SafeArea(top: false, child: _buildBottom(s, graph)),
             ),

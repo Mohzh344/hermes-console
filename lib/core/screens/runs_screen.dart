@@ -135,7 +135,7 @@ class _RunDetailScreenState extends State<RunDetailScreen> {
         ),
         children: [
           Padding(
-            padding: const EdgeInsets.only(left: 2, top: 4),
+            padding: const EdgeInsetsDirectional.only(start: 2, top: 4),
             child: Text(
               record.prompt,
               maxLines: 4,

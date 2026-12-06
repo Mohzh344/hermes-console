@@ -351,7 +351,7 @@ class _LogsTabState extends State<_LogsTab> with AutomaticKeepAliveClientMixin {
             children: [
               for (final (value, label) in _levels)
                 Padding(
-                  padding: const EdgeInsets.only(right: 6),
+                  padding: const EdgeInsetsDirectional.only(end: 6),
                   child: PressableScale(
                     onTap: () {
                       if (_level == value) return;
@@ -625,7 +625,7 @@ class _FilterChipRow extends StatelessWidget {
         child: Row(
           children: [
             Padding(
-              padding: const EdgeInsets.only(right: HermesSpace.x2),
+              padding: const EdgeInsetsDirectional.only(end: HermesSpace.x2),
               child: Text(
                 label,
                 style: TextStyle(

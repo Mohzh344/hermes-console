@@ -165,7 +165,7 @@ class HermesField extends StatelessWidget {
         // una consola técnica distinta.
         ExcludeSemantics(
           child: Padding(
-            padding: const EdgeInsets.only(left: 4, bottom: 6),
+            padding: const EdgeInsetsDirectional.only(start: 4, bottom: 6),
             child: Text(
               label,
               style: TextStyle(

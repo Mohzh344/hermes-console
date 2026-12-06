@@ -898,8 +898,8 @@ class _StudioColorPanelState extends State<StudioColorPanel> {
                     },
                     preview: StudioSwatch(
                       gradient: LinearGradient(
-                        begin: Alignment.topLeft,
-                        end: Alignment.bottomRight,
+                        begin: AlignmentDirectional.topStart,
+                        end: AlignmentDirectional.bottomEnd,
                         colors: [
                           for (final stop in gradient.stops) colorFromHex(stop),
                         ],

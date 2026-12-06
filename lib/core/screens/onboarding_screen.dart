@@ -1577,9 +1577,9 @@ class _OnboardingScreenState extends State<OnboardingScreen>
     final inT = ivl(t, 1100 / _openMs, 1900 / _openMs, Curves.easeOut);
     final out = ivl(t, 2200 / _openMs, 2450 / _openMs);
     final cam = ivl(t, 1700 / _openMs, 1, Curves.easeInOutCubic);
-    return Positioned(
-      left: 0,
-      right: 0,
+    return PositionedDirectional(
+      start: 0,
+      end: 0,
       top: rect.bottom + 18 + 28 * (1 - cam),
       child: Opacity(
         opacity: inT * (1 - out),
@@ -1716,7 +1716,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
                           height: 56,
                           child: back
                               ? Align(
-                                  alignment: Alignment.centerLeft,
+                                  alignment: AlignmentDirectional.centerStart,
                                   child: Transform.translate(
                                     offset: const Offset(-8, 0),
                                     child: OnbBack(onTap: _back),

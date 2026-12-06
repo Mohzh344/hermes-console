@@ -770,7 +770,7 @@ class OnbConsent extends StatelessWidget {
         child: Container(
           constraints: const BoxConstraints(minHeight: 48),
           padding: const EdgeInsets.symmetric(vertical: HermesSpace.x3),
-          alignment: Alignment.centerLeft,
+          alignment: AlignmentDirectional.centerStart,
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [

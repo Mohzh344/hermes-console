@@ -159,7 +159,7 @@ class HermesToggleRow extends StatelessWidget {
           subtitleMaxLines: 2,
           onTap: enabled ? () => onChanged!(!value) : null,
           trailing: Padding(
-            padding: const EdgeInsets.only(left: 10),
+            padding: const EdgeInsetsDirectional.only(start: 10),
             child: Switch(key: switchKey, value: value, onChanged: onChanged),
           ),
         ),
@@ -346,7 +346,7 @@ class _HermesTextBlockState extends State<HermesTextBlock> {
             ),
             if (actions.length > 1)
               Padding(
-                padding: const EdgeInsets.only(left: 2, right: 4),
+                padding: const EdgeInsetsDirectional.only(start: 2, end: 4),
                 child: Row(children: actions),
               ),
           ],
@@ -535,7 +535,7 @@ class HermesInlineNotice extends StatelessWidget {
     final colors = Theme.of(context).hermes;
     final color = tone.colorIn(colors);
     return Padding(
-      padding: const EdgeInsets.only(left: 6),
+      padding: const EdgeInsetsDirectional.only(start: 6),
       child: Row(
         children: [
           Icon(icon, size: 18, color: color),

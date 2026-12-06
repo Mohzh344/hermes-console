@@ -579,7 +579,7 @@ class IslandEventTileState extends State<IslandEventTile> {
                 const SizedBox(width: 9),
                 Expanded(
                   child: Padding(
-                    padding: const EdgeInsets.only(top: 3, right: 6),
+                    padding: const EdgeInsetsDirectional.only(top: 3, end: 6),
                     child: spoken(
                       Column(
                         mainAxisSize: MainAxisSize.min,
@@ -1716,9 +1716,9 @@ class IslandShell extends StatelessWidget {
       alignment: Alignment.topCenter,
       children: [
         if (waiting > 0)
-          const Positioned(
-            left: 12,
-            right: 12,
+          const PositionedDirectional(
+            start: 12,
+            end: 12,
             top: 10,
             bottom: -IslandMetrics.peek,
             child: IgnorePointer(
@@ -1749,8 +1749,8 @@ class IslandShell extends StatelessWidget {
                 ),
         ),
         if (waiting > 0)
-          Positioned(
-            right: 18,
+          PositionedDirectional(
+            end: 18,
             bottom: -10,
             child: IgnorePointer(
               child: ExcludeSemantics(

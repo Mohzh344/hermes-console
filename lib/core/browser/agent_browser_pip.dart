@@ -403,13 +403,12 @@ class _AgentBrowserPipLayerState extends State<AgentBrowserPipLayer> {
                     onTap: _controller.open,
                   ),
                 ),
-              ),
-            ),
+              )),
           if (windowShown && _dragTop != null)
-            Positioned(
+            PositionedDirectional(
               top: bottom - AgentBrowserPipMetrics.closeTarget,
-              left: 0,
-              right: 0,
+              start: 0,
+              end: 0,
               child: Center(child: _CloseTarget(hot: _overClose)),
             ),
           if (windowShown)
@@ -432,8 +431,7 @@ class _AgentBrowserPipLayerState extends State<AgentBrowserPipLayer> {
                       ? null
                       : (dy) => _drag(dy, windowTop, top, bottom, height),
                 ),
-              ),
-            ),
+              )),
         ],
       ),
     );

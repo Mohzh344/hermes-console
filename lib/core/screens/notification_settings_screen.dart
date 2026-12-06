@@ -340,7 +340,7 @@ class _NotificationSettingsScreenState
             ),
             const SizedBox(height: 10),
             Align(
-              alignment: Alignment.centerLeft,
+              alignment: AlignmentDirectional.centerStart,
               child: FilledButton.icon(
                 onPressed: _requestPermission,
                 icon: const Icon(HIcons.check_rounded, size: 16),

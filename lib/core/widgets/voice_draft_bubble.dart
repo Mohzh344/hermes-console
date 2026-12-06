@@ -58,9 +58,9 @@ class VoiceDraftBubble extends StatelessWidget {
     // The insets of the user's message row (chat_screen `_UserMessage`),
     // as they are, also right to left: the message lands where this was.
     return Padding(
-      padding: const EdgeInsets.only(
-        left: 56,
-        right: HermesSpace.x3,
+      padding: const EdgeInsetsDirectional.only(
+        start: 56,
+        end: HermesSpace.x3,
         top: 11,
         bottom: 3,
       ),

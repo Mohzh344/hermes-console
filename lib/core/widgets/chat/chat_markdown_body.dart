@@ -1294,9 +1294,9 @@ class _CodeBlockWrapperState extends State<_CodeBlockWrapper> {
             ],
           ),
           if (collapsed)
-            Positioned(
-              left: 0,
-              right: 0,
+            PositionedDirectional(
+              start: 0,
+              end: 0,
               bottom: 0,
               height: 40,
               child: IgnorePointer(
@@ -1358,7 +1358,7 @@ class _CodeBlockWrapperState extends State<_CodeBlockWrapper> {
 
     // Cabecera de una fila: lenguaje + abrir en el visor + copiar (iconos).
     final Widget header = Padding(
-      padding: const EdgeInsets.only(left: 16, right: 4),
+      padding: const EdgeInsetsDirectional.only(start: 16, end: 4),
       child: Row(
         children: [
           Expanded(
@@ -1823,7 +1823,7 @@ MarkdownStyleSheet assistantMarkdownStyleSheet(
     ),
     blockquotePadding: const EdgeInsets.fromLTRB(10, 2, 0, 2),
     listIndent: _assistantListIndent(context, data, listBullet),
-    listBulletPadding: const EdgeInsets.only(right: 6),
+    listBulletPadding: const EdgeInsetsDirectional.only(end: 6),
     listBullet: listBullet,
     // Tablas legibles: bordes sutiles, cabecera marcada y celdas con aire.
     tableHead: theme.textTheme.bodyMedium?.copyWith(

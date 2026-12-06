@@ -954,7 +954,7 @@ class _CronScreenState extends State<CronScreen> with WidgetsBindingObserver {
         actions: [
           if (widget.connection.readOnly)
             Padding(
-              padding: const EdgeInsets.only(right: 4),
+              padding: const EdgeInsetsDirectional.only(end: 4),
               child: Center(
                 child: HermesTag(
                   label: _capitalize(s.statusReadOnly),
@@ -1284,7 +1284,7 @@ class _CronJobRow extends StatelessWidget {
                 )
               else
                 Padding(
-                  padding: const EdgeInsets.only(top: 12, right: 10),
+                  padding: const EdgeInsetsDirectional.only(top: 12, end: 10),
                   child: Icon(
                     HIcons.chevron_right_rounded,
                     size: 18,

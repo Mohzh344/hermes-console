@@ -340,8 +340,7 @@ class DockBar extends StatelessWidget {
                     ),
                   ),
                 ),
-              ),
-            ),
+              )),
             // The gel's sheen and rims over the glass, under the tiles.
             Positioned.fill(
               child: IgnorePointer(
@@ -389,8 +388,7 @@ class DockBar extends StatelessWidget {
                                       BorderRadius.circular(visual.innerRadius),
                                     ),
                                   ),
-                                ),
-                              ),
+                                )),
                               Positioned.fill(child: row),
                             ],
                           );
@@ -444,12 +442,12 @@ class DockBar extends StatelessWidget {
           child: Stack(
             children: [
               if (index != null && index >= 0 && index < children.length)
-                AnimatedPositioned(
+                AnimatedPositionedDirectional(
                   key: const ValueKey('dock-active-indicator'),
                   duration: reduceMotion ? Duration.zero : indicatorDuration,
                   curve: Curves.easeOutCubic,
-                  left: 6,
-                  right: 6,
+                  start: 6,
+                  end: 6,
                   top: railSlotHeight * index + 4,
                   height: railSlotHeight - 8,
                   child: IgnorePointer(

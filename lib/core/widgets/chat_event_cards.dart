@@ -465,7 +465,7 @@ class _ToolEventCardState extends State<ToolEventCard> {
         : s.cevToolFallback;
 
     return Padding(
-      padding: const EdgeInsets.only(left: 12, right: 40, top: 4, bottom: 4),
+      padding: const EdgeInsetsDirectional.only(start: 12, end: 40, top: 4, bottom: 4),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,
@@ -666,7 +666,7 @@ class _ToolActivityGroupState extends State<ToolActivityGroup> {
     final headLabel = s.cevActivity;
 
     return Padding(
-      padding: const EdgeInsets.only(left: 12, right: 40, top: 2, bottom: 2),
+      padding: const EdgeInsetsDirectional.only(start: 12, end: 40, top: 2, bottom: 2),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,
@@ -738,7 +738,7 @@ class _ToolActivityGroupState extends State<ToolActivityGroup> {
           ),
           memorySavedMarkers(
             landedMemory,
-            padding: const EdgeInsets.only(left: 2),
+            padding: const EdgeInsetsDirectional.only(start: 2),
           ),
           AnimatedSize(
             duration: const Duration(milliseconds: 180),
@@ -1332,7 +1332,7 @@ class _ApprovalRequestCardState extends State<ApprovalRequestCard> {
     }
 
     return Padding(
-      padding: const EdgeInsets.only(left: 12, right: 40, top: 6, bottom: 4),
+      padding: const EdgeInsetsDirectional.only(start: 12, end: 40, top: 6, bottom: 4),
       child: Semantics(
         container: true,
         label: title,
@@ -1559,8 +1559,8 @@ final class MemoryLegendaryPalette {
   }
 
   Shader shader(Rect bounds) => LinearGradient(
-    begin: Alignment.centerLeft,
-    end: Alignment.centerRight,
+    begin: AlignmentDirectional.centerStart,
+    end: AlignmentDirectional.centerEnd,
     colors: [from, Color.lerp(from, to, 0.5)!, to],
   ).createShader(bounds);
 }
@@ -1674,7 +1674,7 @@ class _MemorySavedMarkerState extends State<MemorySavedMarker> {
                   ),
                   if (preview != null)
                     Padding(
-                      padding: const EdgeInsets.only(left: 22, top: 2),
+                      padding: const EdgeInsetsDirectional.only(start: 22, top: 2),
                       child: Text(
                         preview,
                         key: const ValueKey('memory-saved-preview'),
@@ -1689,7 +1689,7 @@ class _MemorySavedMarkerState extends State<MemorySavedMarker> {
                     ),
                   if (canToggle)
                     Padding(
-                      padding: const EdgeInsets.only(left: 22, top: 2),
+                      padding: const EdgeInsetsDirectional.only(start: 22, top: 2),
                       child: Text(
                         _expanded ? s.mp1215ShowLess : s.mp1215ShowMore,
                         key: const ValueKey('memory-saved-toggle'),
@@ -2004,14 +2004,14 @@ class _TraceStatusWord extends StatelessWidget {
     );
 
     final content = reduceMotion
-        ? Align(alignment: Alignment.centerLeft, child: text)
+        ? Align(alignment: AlignmentDirectional.centerStart, child: text)
         : AnimatedSwitcher(
             duration: const Duration(milliseconds: 180),
             reverseDuration: const Duration(milliseconds: 140),
             switchInCurve: Curves.easeOutCubic,
             switchOutCurve: Curves.easeInCubic,
             layoutBuilder: (currentChild, previousChildren) => Stack(
-              alignment: Alignment.centerLeft,
+              alignment: AlignmentDirectional.centerStart,
               children: <Widget>[...previousChildren, ?currentChild],
             ),
             transitionBuilder: (child, animation) {
@@ -3352,7 +3352,7 @@ class _ThinkingTraceCardState extends State<ThinkingTraceCard> {
         if (event.output != null) event.id: event.output!,
     };
     return Padding(
-      padding: EdgeInsets.only(left: muted ? 50 : 40, top: 2),
+      padding: EdgeInsetsDirectional.only(start: muted ? 50 : 40, top: 2),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,
@@ -3376,8 +3376,8 @@ class _ThinkingTraceCardState extends State<ThinkingTraceCard> {
                       return card == null
                           ? null
                           : Padding(
-                              padding: const EdgeInsets.only(
-                                left: 20,
+                              padding: const EdgeInsetsDirectional.only(
+                                start: 20,
                                 top: 2,
                                 bottom: 4,
                               ),
@@ -3443,9 +3443,9 @@ class _ThinkingTraceCardState extends State<ThinkingTraceCard> {
 
     if (widget.active && !hasEvents) {
       return Padding(
-        padding: const EdgeInsets.only(left: 12, right: 16, top: 3, bottom: 1),
+        padding: const EdgeInsetsDirectional.only(start: 12, end: 16, top: 3, bottom: 1),
         child: Align(
-          alignment: Alignment.centerLeft,
+          alignment: AlignmentDirectional.centerStart,
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 380, minHeight: 48),
             child: Row(
@@ -3477,9 +3477,9 @@ class _ThinkingTraceCardState extends State<ThinkingTraceCard> {
     }
 
     return Padding(
-      padding: const EdgeInsets.only(left: 12, right: 16, top: 8, bottom: 4),
+      padding: const EdgeInsetsDirectional.only(start: 12, end: 16, top: 8, bottom: 4),
       child: Align(
-        alignment: Alignment.centerLeft,
+        alignment: AlignmentDirectional.centerStart,
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 380),
           child: Column(
@@ -3549,7 +3549,7 @@ class _ThinkingTraceCardState extends State<ThinkingTraceCard> {
               ),
               memorySavedMarkers(
                 _landedMemory,
-                padding: const EdgeInsets.only(left: 25),
+                padding: const EdgeInsetsDirectional.only(start: 25),
               ),
               if (hasEvents)
                 if (reduceMotion)

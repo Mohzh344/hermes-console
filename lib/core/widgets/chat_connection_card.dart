@@ -116,7 +116,7 @@ class ChatConnectionCard extends StatelessWidget {
               ),
             if (acting)
               Align(
-                alignment: Alignment.centerRight,
+                alignment: AlignmentDirectional.centerEnd,
                 child: FilledButton(
                   key: const ValueKey('cxn-continue'),
                   onPressed: onContinue,

@@ -184,7 +184,7 @@ class _ForeignSessionImportScreenState
             )
           else if (_controller.hasMore)
             Align(
-              alignment: Alignment.centerLeft,
+              alignment: AlignmentDirectional.centerStart,
               child: TextButton(
                 onPressed: _controller.loadMore,
                 child: Text(s.fsImportLoadMore),

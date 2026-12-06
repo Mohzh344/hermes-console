@@ -475,22 +475,19 @@ class _GuideLayerState extends State<GuideLayer> {
                   left: left,
                   width: width,
                   bottom: size.height - hole.top + 12,
-                  child: placed(card, maxHeight: room),
-                )
+                  child: placed(card, maxHeight: room))
               else if (fits)
                 Positioned(
                   left: left,
                   width: width,
                   top: hole.bottom + 12,
-                  child: placed(card, maxHeight: room),
-                )
+                  child: placed(card, maxHeight: room))
               else
                 Positioned(
                   left: left,
                   width: width,
                   bottom: size.height - bottom,
-                  child: placed(card, maxHeight: (bottom - top) / 2),
-                ),
+                  child: placed(card, maxHeight: (bottom - top) / 2)),
             ],
           ),
         ),

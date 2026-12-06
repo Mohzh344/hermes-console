@@ -2583,7 +2583,7 @@ class _SessionListScreenState extends State<SessionListScreen>
             Padding(
               padding: const EdgeInsets.fromLTRB(20, 16, 20, 10),
               child: Align(
-                alignment: Alignment.centerLeft,
+                alignment: AlignmentDirectional.centerStart,
                 child: Text(
                   _titleFor(session),
                   maxLines: 1,
@@ -2860,7 +2860,7 @@ class _SessionListScreenState extends State<SessionListScreen>
             Padding(
               padding: const EdgeInsets.fromLTRB(20, 16, 20, 10),
               child: Align(
-                alignment: Alignment.centerLeft,
+                alignment: AlignmentDirectional.centerStart,
                 child: Text(
                   title,
                   style: TextStyle(
@@ -3974,12 +3974,12 @@ class _SessionListScreenState extends State<SessionListScreen>
       key: ValueKey('${session.id}-$archived'),
       direction: DismissDirection.horizontal,
       background: _SwipeAffordance(
-        alignment: Alignment.centerLeft,
+        alignment: AlignmentDirectional.centerStart,
         icon: pinned ? HIcons.push_pin_outlined : HIcons.push_pin,
         label: pinned ? s.slMenuUnpin : s.slMenuPin,
       ),
       secondaryBackground: _SwipeAffordance(
-        alignment: Alignment.centerRight,
+        alignment: AlignmentDirectional.centerEnd,
         icon: HIcons.tune_rounded,
         label: s.slSwipeManage,
       ),
@@ -4438,10 +4438,10 @@ class _BotFilterChip extends StatelessWidget {
                   children: [
                     face,
                     if (count != null && count > 0)
-                      Positioned(
+                      PositionedDirectional(
                         // On the face's top corner and leaning out of it:
                         // the face and the name under it stay whole.
-                        right: -10,
+                        end: -10,
                         top: -4,
                         child: ConstrainedBox(
                           constraints: const BoxConstraints(
@@ -4449,7 +4449,7 @@ class _BotFilterChip extends StatelessWidget {
                           ),
                           child: FittedBox(
                             fit: BoxFit.scaleDown,
-                            alignment: Alignment.centerRight,
+                            alignment: AlignmentDirectional.centerEnd,
                             child: ChatSwitcherCountBadge(
                               key: ValueKey(
                                 'session-bot-filter-count-${profile.name}',

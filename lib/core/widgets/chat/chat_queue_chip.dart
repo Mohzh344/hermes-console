@@ -33,9 +33,9 @@ class ChatQueueChip extends StatelessWidget {
           child: Stack(
             alignment: Alignment.center,
             children: [
-              const Positioned(
-                left: 0,
-                right: 0,
+              const PositionedDirectional(
+                start: 0,
+                end: 0,
                 top: 10,
                 bottom: 10,
                 child: IgnorePointer(

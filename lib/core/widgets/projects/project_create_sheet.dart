@@ -413,7 +413,7 @@ class _ProjectCreateSheetState extends State<_ProjectCreateSheet> {
                     : () => setState(() => _folders.remove(folder)),
               ),
             Align(
-              alignment: Alignment.centerLeft,
+              alignment: AlignmentDirectional.centerStart,
               child: Padding(
                 padding: const EdgeInsets.symmetric(
                   horizontal: HermesSpace.x1,

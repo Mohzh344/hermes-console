@@ -191,8 +191,8 @@ class ActivityTaskRow extends StatelessWidget {
     final iconSize = dense ? 15.0 : 18.0;
     final current = item.status == AgentTaskStatus.inProgress;
     final row = Padding(
-      padding: EdgeInsets.only(
-        left: (depth > 3 ? 3 : depth) * 14.0,
+      padding: EdgeInsetsDirectional.only(
+        start: (depth > 3 ? 3 : depth) * 14.0,
         top: dense ? 2 : 3.5,
         bottom: dense ? 2 : 3.5,
       ),
@@ -574,7 +574,7 @@ class ActivityStepRow extends StatelessWidget {
             ),
             if (step.text != null && step.kind != ActivityStepKind.reasoning)
               Padding(
-                padding: const EdgeInsets.only(left: 26, top: 2),
+                padding: const EdgeInsetsDirectional.only(start: 26, top: 2),
                 child: _FoldedText(text: step.text!),
               ),
           ],

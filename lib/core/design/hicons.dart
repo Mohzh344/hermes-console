@@ -23,11 +23,11 @@ abstract final class HIcons {
   static const IconData android_rounded = IconData(0xe859, fontFamily: 'HermesSymbols'); // android
   static const IconData approval_outlined = IconData(0xe982, fontFamily: 'HermesSymbols'); // approval
   static const IconData archive_outlined = IconData(0xe149, fontFamily: 'HermesSymbols'); // archive
-  static const IconData arrow_back_ios_new_rounded = IconData(0xe2ea, fontFamily: 'HermesSymbols'); // arrow_back_ios_new
-  static const IconData arrow_back_rounded = IconData(0xe5c4, fontFamily: 'HermesSymbols'); // arrow_back
+  static const IconData arrow_back_ios_new_rounded = IconData(0xe2ea, matchTextDirection: true, fontFamily: 'HermesSymbols'); // arrow_back_ios_new
+  static const IconData arrow_back_rounded = IconData(0xe5c4, matchTextDirection: true, fontFamily: 'HermesSymbols'); // arrow_back
   static const IconData arrow_downward_rounded = IconData(0xe5db, fontFamily: 'HermesSymbols'); // arrow_downward
   static const IconData arrow_drop_down_rounded = IconData(0xe5c5, fontFamily: 'HermesSymbolsFilled'); // arrow_drop_down
-  static const IconData arrow_forward_rounded = IconData(0xe5c8, fontFamily: 'HermesSymbols'); // arrow_forward
+  static const IconData arrow_forward_rounded = IconData(0xe5c8, matchTextDirection: true, fontFamily: 'HermesSymbols'); // arrow_forward
   static const IconData arrow_outward_rounded = IconData(0xf8ce, fontFamily: 'HermesSymbols'); // arrow_outward
   static const IconData arrow_upward = IconData(0xe5d8, fontFamily: 'HermesSymbols'); // arrow_upward
   static const IconData arrow_upward_rounded = IconData(0xe5d8, fontFamily: 'HermesSymbols'); // arrow_upward
@@ -62,7 +62,7 @@ abstract final class HIcons {
   static const IconData bug_report_outlined = IconData(0xe868, fontFamily: 'HermesSymbols'); // bug_report
   static const IconData build_circle_outlined = IconData(0xef48, fontFamily: 'HermesSymbols'); // build_circle
   static const IconData build_outlined = IconData(0xf8cd, fontFamily: 'HermesSymbols'); // build
-  static const IconData call_split_rounded = IconData(0xe0b6, fontFamily: 'HermesSymbols'); // call_split
+  static const IconData call_split_rounded = IconData(0xe0b6, matchTextDirection: true, fontFamily: 'HermesSymbols'); // call_split
   static const IconData cancel_outlined = IconData(0xe888, fontFamily: 'HermesSymbols'); // cancel
   static const IconData cancel_rounded = IconData(0xe888, fontFamily: 'HermesSymbols'); // cancel
   static const IconData card_giftcard_rounded = IconData(0xe8f6, fontFamily: 'HermesSymbols'); // card_giftcard
@@ -81,9 +81,9 @@ abstract final class HIcons {
   static const IconData check_circle_rounded = IconData(0xf0be, fontFamily: 'HermesSymbols'); // check_circle
   static const IconData check_rounded = IconData(0xe668, fontFamily: 'HermesSymbols'); // check
   static const IconData checklist_rounded = IconData(0xe6b1, fontFamily: 'HermesSymbols'); // checklist
-  static const IconData chevron_left_rounded = IconData(0xe5cb, fontFamily: 'HermesSymbols'); // chevron_left
-  static const IconData chevron_right = IconData(0xe5cc, fontFamily: 'HermesSymbols'); // chevron_right
-  static const IconData chevron_right_rounded = IconData(0xe5cc, fontFamily: 'HermesSymbols'); // chevron_right
+  static const IconData chevron_left_rounded = IconData(0xe5cb, matchTextDirection: true, fontFamily: 'HermesSymbols'); // chevron_left
+  static const IconData chevron_right = IconData(0xe5cc, matchTextDirection: true, fontFamily: 'HermesSymbols'); // chevron_right
+  static const IconData chevron_right_rounded = IconData(0xe5cc, matchTextDirection: true, fontFamily: 'HermesSymbols'); // chevron_right
   static const IconData circle = IconData(0xef4a, fontFamily: 'HermesSymbolsFilled'); // circle
   static const IconData circle_outlined = IconData(0xef4a, fontFamily: 'HermesSymbols'); // circle
   static const IconData cleaning_services_outlined = IconData(0xf0ff, fontFamily: 'HermesSymbols'); // cleaning_services
@@ -230,10 +230,10 @@ abstract final class HIcons {
   static const IconData key_rounded = IconData(0xe73c, fontFamily: 'HermesSymbols'); // key
   static const IconData keyboard_arrow_down = IconData(0xe313, fontFamily: 'HermesSymbols'); // keyboard_arrow_down
   static const IconData keyboard_arrow_down_rounded = IconData(0xe313, fontFamily: 'HermesSymbols'); // keyboard_arrow_down
-  static const IconData keyboard_arrow_right_rounded = IconData(0xe315, fontFamily: 'HermesSymbols'); // keyboard_arrow_right
+  static const IconData keyboard_arrow_right_rounded = IconData(0xe315, matchTextDirection: true, fontFamily: 'HermesSymbols'); // keyboard_arrow_right
   static const IconData keyboard_arrow_up_rounded = IconData(0xe316, fontFamily: 'HermesSymbols'); // keyboard_arrow_up
   static const IconData keyboard_outlined = IconData(0xe312, fontFamily: 'HermesSymbols'); // keyboard
-  static const IconData keyboard_return_rounded = IconData(0xe31b, fontFamily: 'HermesSymbols'); // keyboard_return
+  static const IconData keyboard_return_rounded = IconData(0xe31b, matchTextDirection: true, fontFamily: 'HermesSymbols'); // keyboard_return
   static const IconData keyboard_rounded = IconData(0xe312, fontFamily: 'HermesSymbols'); // keyboard
   static const IconData lan_outlined = IconData(0xeb2f, fontFamily: 'HermesSymbols'); // lan
   static const IconData language_outlined = IconData(0xea07, fontFamily: 'HermesSymbols'); // language
@@ -256,8 +256,8 @@ abstract final class HIcons {
   static const IconData lock_outline = IconData(0xe899, fontFamily: 'HermesSymbols'); // lock_outline
   static const IconData lock_outline_rounded = IconData(0xe899, fontFamily: 'HermesSymbols'); // lock_outline
   static const IconData lock_person_outlined = IconData(0xf8f3, fontFamily: 'HermesSymbols'); // lock_person
-  static const IconData login = IconData(0xea77, fontFamily: 'HermesSymbols'); // login
-  static const IconData login_rounded = IconData(0xea77, fontFamily: 'HermesSymbols'); // login
+  static const IconData login = IconData(0xea77, matchTextDirection: true, fontFamily: 'HermesSymbols'); // login
+  static const IconData login_rounded = IconData(0xea77, matchTextDirection: true, fontFamily: 'HermesSymbols'); // login
   static const IconData mark_email_read_outlined = IconData(0xf18c, fontFamily: 'HermesSymbols'); // mark_email_read
   static const IconData mark_email_unread_outlined = IconData(0xf18a, fontFamily: 'HermesSymbols'); // mark_email_unread
   static const IconData memory = IconData(0xe322, fontFamily: 'HermesSymbols'); // memory
@@ -350,7 +350,7 @@ abstract final class HIcons {
   static const IconData receipt_long_outlined = IconData(0xef6e, fontFamily: 'HermesSymbols'); // receipt_long
   static const IconData record_voice_over_outlined = IconData(0xe91f, fontFamily: 'HermesSymbols'); // record_voice_over
   static const IconData record_voice_over_rounded = IconData(0xe91f, fontFamily: 'HermesSymbols'); // record_voice_over
-  static const IconData redo_rounded = IconData(0xe15a, fontFamily: 'HermesSymbols'); // redo
+  static const IconData redo_rounded = IconData(0xe15a, matchTextDirection: true, fontFamily: 'HermesSymbols'); // redo
   static const IconData refresh = IconData(0xe5d5, fontFamily: 'HermesSymbols'); // refresh
   static const IconData refresh_rounded = IconData(0xe5d5, fontFamily: 'HermesSymbols'); // refresh
   static const IconData remove_circle_outline = IconData(0xf08f, fontFamily: 'HermesSymbols'); // remove_circle_outline
@@ -359,7 +359,7 @@ abstract final class HIcons {
   static const IconData repeat_rounded = IconData(0xe040, fontFamily: 'HermesSymbols'); // repeat
   static const IconData replay_10_rounded = IconData(0xe059, fontFamily: 'HermesSymbols'); // replay_10
   static const IconData replay_rounded = IconData(0xe042, fontFamily: 'HermesSymbols'); // replay
-  static const IconData reply_rounded = IconData(0xe15e, fontFamily: 'HermesSymbols'); // reply
+  static const IconData reply_rounded = IconData(0xe15e, matchTextDirection: true, fontFamily: 'HermesSymbols'); // reply
   static const IconData restart_alt = IconData(0xf053, fontFamily: 'HermesSymbols'); // restart_alt
   static const IconData restart_alt_rounded = IconData(0xf053, fontFamily: 'HermesSymbols'); // restart_alt
   static const IconData restore = IconData(0xe8b3, fontFamily: 'HermesSymbols'); // restore
@@ -381,8 +381,8 @@ abstract final class HIcons {
   static const IconData search_rounded = IconData(0xef7a, fontFamily: 'HermesSymbols'); // search
   static const IconData security_outlined = IconData(0xe32a, fontFamily: 'HermesSymbols'); // security
   static const IconData sell_outlined = IconData(0xf05b, fontFamily: 'HermesSymbols'); // sell
-  static const IconData send_outlined = IconData(0xe163, fontFamily: 'HermesSymbols'); // send
-  static const IconData send_rounded = IconData(0xe163, fontFamily: 'HermesSymbols'); // send
+  static const IconData send_outlined = IconData(0xe163, matchTextDirection: true, fontFamily: 'HermesSymbols'); // send
+  static const IconData send_rounded = IconData(0xe163, matchTextDirection: true, fontFamily: 'HermesSymbols'); // send
   static const IconData settings = IconData(0xe8b8, fontFamily: 'HermesSymbols'); // settings
   static const IconData settings_backup_restore_rounded = IconData(0xe8ba, fontFamily: 'HermesSymbols'); // settings_backup_restore
   static const IconData settings_ethernet_rounded = IconData(0xe8be, fontFamily: 'HermesSymbols'); // settings_ethernet
@@ -392,8 +392,8 @@ abstract final class HIcons {
   static const IconData settings_voice_rounded = IconData(0xe8c8, fontFamily: 'HermesSymbols'); // settings_voice
   static const IconData share_outlined = IconData(0xe80d, fontFamily: 'HermesSymbols'); // share
   static const IconData shield_outlined = IconData(0xe9e0, fontFamily: 'HermesSymbols'); // shield
-  static const IconData short_text = IconData(0xe261, fontFamily: 'HermesSymbols'); // short_text
-  static const IconData short_text_rounded = IconData(0xe261, fontFamily: 'HermesSymbols'); // short_text
+  static const IconData short_text = IconData(0xe261, matchTextDirection: true, fontFamily: 'HermesSymbols'); // short_text
+  static const IconData short_text_rounded = IconData(0xe261, matchTextDirection: true, fontFamily: 'HermesSymbols'); // short_text
   static const IconData shuffle = IconData(0xe043, fontFamily: 'HermesSymbols'); // shuffle
   static const IconData skip_next_rounded = IconData(0xe044, fontFamily: 'HermesSymbols'); // skip_next
   static const IconData slideshow_outlined = IconData(0xe41b, fontFamily: 'HermesSymbols'); // slideshow
@@ -416,7 +416,7 @@ abstract final class HIcons {
   static const IconData storage_outlined = IconData(0xe1db, fontFamily: 'HermesSymbols'); // storage
   static const IconData storage_rounded = IconData(0xe1db, fontFamily: 'HermesSymbols'); // storage
   static const IconData storefront_outlined = IconData(0xea12, fontFamily: 'HermesSymbols'); // storefront
-  static const IconData subdirectory_arrow_right_rounded = IconData(0xe5da, fontFamily: 'HermesSymbols'); // subdirectory_arrow_right
+  static const IconData subdirectory_arrow_right_rounded = IconData(0xe5da, matchTextDirection: true, fontFamily: 'HermesSymbols'); // subdirectory_arrow_right
   static const IconData summarize_outlined = IconData(0xf071, fontFamily: 'HermesSymbols'); // summarize
   static const IconData swap_horiz_rounded = IconData(0xe8d4, fontFamily: 'HermesSymbols'); // swap_horiz
   static const IconData sync = IconData(0xe627, fontFamily: 'HermesSymbols'); // sync
@@ -454,7 +454,7 @@ abstract final class HIcons {
   static const IconData tune_rounded = IconData(0xe429, fontFamily: 'HermesSymbols'); // tune
   static const IconData turn_right_rounded = IconData(0xebab, fontFamily: 'HermesSymbols'); // turn_right
   static const IconData unarchive_outlined = IconData(0xe169, fontFamily: 'HermesSymbols'); // unarchive
-  static const IconData undo_rounded = IconData(0xe166, fontFamily: 'HermesSymbols'); // undo
+  static const IconData undo_rounded = IconData(0xe166, matchTextDirection: true, fontFamily: 'HermesSymbols'); // undo
   static const IconData unfold_less_rounded = IconData(0xe5d6, fontFamily: 'HermesSymbols'); // unfold_less
   static const IconData unfold_more_rounded = IconData(0xe5d7, fontFamily: 'HermesSymbols'); // unfold_more
   static const IconData update_disabled_rounded = IconData(0xe075, fontFamily: 'HermesSymbols'); // update_disabled
@@ -493,7 +493,7 @@ abstract final class HIcons {
   static const IconData wifi_off_rounded = IconData(0xe648, fontFamily: 'HermesSymbols'); // wifi_off
   static const IconData wifi_tethering = IconData(0xe1e2, fontFamily: 'HermesSymbols'); // wifi_tethering
   static const IconData wifi_tethering_rounded = IconData(0xe1e2, fontFamily: 'HermesSymbols'); // wifi_tethering
-  static const IconData wrap_text_rounded = IconData(0xe25b, fontFamily: 'HermesSymbols'); // wrap_text
+  static const IconData wrap_text_rounded = IconData(0xe25b, matchTextDirection: true, fontFamily: 'HermesSymbols'); // wrap_text
   static const IconData zoom_in_rounded = IconData(0xe8ff, fontFamily: 'HermesSymbols'); // zoom_in
   static const IconData zoom_out_rounded = IconData(0xe900, fontFamily: 'HermesSymbols'); // zoom_out
 }

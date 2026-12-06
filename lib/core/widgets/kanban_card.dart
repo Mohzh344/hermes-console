@@ -96,9 +96,9 @@ class KanbanCard extends StatelessWidget {
                             label: kanbanPriorityName(s, task.priority),
                             excludeSemantics: true,
                             child: Padding(
-                              padding: const EdgeInsets.only(
+                              padding: const EdgeInsetsDirectional.only(
                                 top: HermesSpace.x1,
-                                right: HermesSpace.x2,
+                                end: HermesSpace.x2,
                               ),
                               child: Text(
                                 glyph,

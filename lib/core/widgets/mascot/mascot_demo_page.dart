@@ -52,7 +52,7 @@ class _MascotDemoPageState extends State<MascotDemoPage> {
                 MascotSprite.large,
               ])
                 Padding(
-                  padding: const EdgeInsets.only(right: 24),
+                  padding: const EdgeInsetsDirectional.only(end: 24),
                   child: MascotSprite(state: _state, size: size),
                 ),
             ],
@@ -62,7 +62,7 @@ class _MascotDemoPageState extends State<MascotDemoPage> {
             children: [
               for (final kind in MascotSpriteKind.values)
                 Padding(
-                  padding: const EdgeInsets.only(right: 16),
+                  padding: const EdgeInsetsDirectional.only(end: 16),
                   child: MascotSprite(
                     state: _state,
                     size: MascotSprite.large,

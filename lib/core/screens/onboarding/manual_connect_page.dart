@@ -589,10 +589,10 @@ class _ManualConnectPageState extends State<ManualConnectPage>
       TextStyle(fontSize: 13.5, height: 1.4, fontWeight: weight, color: color);
 
   Widget _note(String text, Color color, {Key? key}) => Padding(
-    padding: const EdgeInsets.only(
+    padding: const EdgeInsetsDirectional.only(
       top: HermesSpace.x2,
-      left: HermesSpace.x1,
-      right: HermesSpace.x1,
+      start: HermesSpace.x1,
+      end: HermesSpace.x1,
     ),
     child: Text(text, key: key, style: _small(color)),
   );
@@ -920,7 +920,7 @@ class _ManualConnectPageState extends State<ManualConnectPage>
                       ),
                     const SizedBox(height: HermesSpace.x2),
                     Align(
-                      alignment: Alignment.centerLeft,
+                      alignment: AlignmentDirectional.centerStart,
                       child: OnbSmallPill(
                         key: const ValueKey('cnx-ssh-import'),
                         label: s.sshcImportFile,
@@ -1056,7 +1056,7 @@ class _ManualConnectPageState extends State<ManualConnectPage>
                       alignment: Alignment.center,
                       children: [
                         Align(
-                          alignment: Alignment.centerLeft,
+                          alignment: AlignmentDirectional.centerStart,
                           child: OnbBack(
                             onTap: () => Navigator.of(context).pop(),
                           ),

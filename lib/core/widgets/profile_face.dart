@@ -146,8 +146,8 @@ class ProfileFace extends StatelessWidget {
               ),
             ),
             if (working)
-              Positioned(
-                right: 0,
+              PositionedDirectional(
+                end: 0,
                 bottom: 0,
                 child: Container(
                   key: ValueKey('profile-face-working-$profileName'),

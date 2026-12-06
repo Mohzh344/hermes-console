@@ -858,8 +858,8 @@ class _ProfileEditorScreenState extends State<ProfileEditorScreen> {
                       enabled: _canEdit,
                     ),
                     Padding(
-                      padding: const EdgeInsets.only(
-                        left: HermesSpace.x1,
+                      padding: const EdgeInsetsDirectional.only(
+                        start: HermesSpace.x1,
                         top: HermesSpace.x1,
                       ),
                       child: Text(

@@ -1053,9 +1053,9 @@ class _SubagentListRow extends StatelessWidget {
         child: ConstrainedBox(
           constraints: const BoxConstraints(minHeight: HermesSpace.tap),
           child: Padding(
-            padding: EdgeInsets.only(
-              left: HermesSpace.rowH + level * HermesSpace.x4,
-              right: HermesSpace.rowH,
+            padding: EdgeInsetsDirectional.only(
+              start: HermesSpace.rowH + level * HermesSpace.x4,
+              end: HermesSpace.rowH,
               top: HermesSpace.x2,
               bottom: HermesSpace.x2,
             ),

@@ -808,13 +808,12 @@ class SshTerminalSurfaceState extends State<SshTerminalSurface> {
           ),
       ],
     );
-    return PositionedDirectional(
-      start: HermesSpace.x2,
-      end: HermesSpace.x2,
+    return Positioned(
+      left: HermesSpace.x2,
+      right: HermesSpace.x2,
       top: atTop ? HermesSpace.x2 : null,
       bottom: atTop ? null : HermesSpace.x2,
-      child: chips,
-    );
+      child: chips);
   }
 
   /// The two handles of a selection, 48 dp to touch, the platform's look.
@@ -851,8 +850,7 @@ class SshTerminalSurfaceState extends State<SshTerminalSurface> {
               child: controls.buildHandle(context, type, line),
             ),
           ),
-        ),
-      );
+        ));
     }
 
     final (begin, end) = ends;

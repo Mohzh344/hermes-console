@@ -281,8 +281,7 @@ class _ChatNotchState extends State<ChatNotch>
                   border: Border.all(color: colors.background, width: 1.5),
                 ),
                 child: const SizedBox.square(dimension: 9),
-              ),
-            ),
+              )),
         ],
       ),
     );

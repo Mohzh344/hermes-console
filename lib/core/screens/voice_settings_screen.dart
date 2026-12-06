@@ -1678,7 +1678,7 @@ class _VoiceSettingsScreenState extends State<VoiceSettingsScreen>
     final style = _quietButtonStyle(colors);
     return Padding(
       key: const ValueKey('voice_server_summary_card'),
-      padding: const EdgeInsets.only(left: 32, bottom: 8),
+      padding: const EdgeInsetsDirectional.only(start: 32, bottom: 8),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -1947,7 +1947,7 @@ class _VoiceSettingsScreenState extends State<VoiceSettingsScreen>
             Padding(
               padding: const EdgeInsets.fromLTRB(6, 0, 6, 8),
               child: Align(
-                alignment: Alignment.centerLeft,
+                alignment: AlignmentDirectional.centerStart,
                 child: HermesStatusText(
                   label: attention.$1,
                   tone: attention.$2,
@@ -2189,7 +2189,7 @@ class _VoiceSettingsScreenState extends State<VoiceSettingsScreen>
       if (_nativeVoiceConnection != null && !_serverReadOnly) ...[
         const SizedBox(height: 4),
         Align(
-          alignment: Alignment.centerLeft,
+          alignment: AlignmentDirectional.centerStart,
           child: OutlinedButton.icon(
             key: const ValueKey('voice_live_try'),
             style: _quietButtonStyle(colors),
@@ -2364,7 +2364,7 @@ class _VoiceSettingsScreenState extends State<VoiceSettingsScreen>
               Padding(
                 padding: const EdgeInsets.fromLTRB(6, 0, 6, 10),
                 child: Align(
-                  alignment: Alignment.centerLeft,
+                  alignment: AlignmentDirectional.centerStart,
                   child: HermesStatusText(
                     label: problem,
                     tone: HermesStatusTone.warn,
@@ -2481,7 +2481,7 @@ class _VoiceSettingsScreenState extends State<VoiceSettingsScreen>
           if (hermesDictation)
             Padding(
               key: const ValueKey('voice_dictation_server_fields'),
-              padding: const EdgeInsets.only(left: 32, bottom: 8),
+              padding: const EdgeInsetsDirectional.only(start: 32, bottom: 8),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -2659,7 +2659,7 @@ class _VoiceSettingsScreenState extends State<VoiceSettingsScreen>
     const progressKey = ValueKey('voice_phone_dictation_progress');
     return Padding(
       key: const ValueKey('voice_phone_dictation_picker'),
-      padding: const EdgeInsets.only(left: 32, bottom: 8),
+      padding: const EdgeInsetsDirectional.only(start: 32, bottom: 8),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -2736,7 +2736,7 @@ class _VoiceSettingsScreenState extends State<VoiceSettingsScreen>
           if (serverRoute) _serverVoiceActions(colors, s),
           if (!hasConnection || (!_nativeVoiceLoading && serverDisabled))
             Padding(
-              padding: const EdgeInsets.only(left: 32, bottom: 8),
+              padding: const EdgeInsetsDirectional.only(start: 32, bottom: 8),
               child: Text(
                 hasConnection
                     ? s.voiceServerConfigUnavailable
@@ -2826,7 +2826,7 @@ class _VoiceSettingsScreenState extends State<VoiceSettingsScreen>
     final style = _quietButtonStyle(colors);
     return Padding(
       key: const ValueKey('voice_phone_voice_picker'),
-      padding: const EdgeInsets.only(left: 32, bottom: 8),
+      padding: const EdgeInsetsDirectional.only(start: 32, bottom: 8),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -3027,7 +3027,7 @@ class _VoiceSettingsScreenState extends State<VoiceSettingsScreen>
           Padding(
             padding: const EdgeInsets.fromLTRB(6, 0, 6, 8),
             child: Align(
-              alignment: Alignment.centerLeft,
+              alignment: AlignmentDirectional.centerStart,
               child: HermesStatusText(
                 label: status.$1,
                 tone: status.$2,
@@ -3111,7 +3111,7 @@ class _VoiceSettingsScreenState extends State<VoiceSettingsScreen>
                 children: [
                   Expanded(
                     child: Padding(
-                      padding: const EdgeInsets.only(left: 6),
+                      padding: const EdgeInsetsDirectional.only(start: 6),
                       child: Text(
                         s.voiceEngineProbeFailed,
                         style: TextStyle(
@@ -3335,7 +3335,7 @@ class _RadioRow extends StatelessWidget {
         borderRadius: BorderRadius.circular(HermesRadii.chip),
         child: Container(
           constraints: const BoxConstraints(minHeight: 48),
-          alignment: Alignment.centerLeft,
+          alignment: AlignmentDirectional.centerStart,
           padding: const EdgeInsets.symmetric(vertical: 7),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -3365,7 +3365,7 @@ class _RadioRow extends StatelessWidget {
               ),
               if (value != null && value.isNotEmpty)
                 Padding(
-                  padding: const EdgeInsets.only(left: 10, top: 1),
+                  padding: const EdgeInsetsDirectional.only(start: 10, top: 1),
                   child: ConstrainedBox(
                     constraints: const BoxConstraints(maxWidth: 170),
                     child: Text(

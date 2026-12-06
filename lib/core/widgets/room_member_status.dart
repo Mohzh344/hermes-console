@@ -89,8 +89,8 @@ class BotStatusAvatar extends StatelessWidget {
             if (status.presence == RoomPresence.working &&
                 ownsPet &&
                 app != null)
-              Positioned(
-                right: -2,
+              PositionedDirectional(
+                end: -2,
                 bottom: -2,
                 child: BotAvatarMotion(
                   enabled: true,
@@ -103,8 +103,8 @@ class BotStatusAvatar extends StatelessWidget {
                 ),
               ),
             if (status.presence != RoomPresence.working)
-              Positioned(
-                right: 0,
+              PositionedDirectional(
+                end: 0,
                 bottom: 0,
                 child: Container(
                   key: ValueKey(

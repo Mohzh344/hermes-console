@@ -544,8 +544,7 @@ extension on _LivingBotFaceState {
                   color: colors.warning,
                   shape: BoxShape.circle,
                 ),
-              ),
-            ),
+              )),
         ],
       ),
     );
@@ -584,8 +583,7 @@ Widget _calmDot(
           ),
         ),
       ),
-    ),
-  );
+    ));
 }
 
 /// Thin ring around a Dots face, with an optional dot on it.

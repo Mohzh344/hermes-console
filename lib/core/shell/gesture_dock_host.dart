@@ -548,8 +548,7 @@ class _GestureDockHostState extends State<GestureDockHost> {
                       ),
               ),
             ),
-          ),
-        ),
+          )),
         if (atTop) _railAttention(safe, createOffset),
       ],
     );
@@ -560,8 +559,7 @@ class _GestureDockHostState extends State<GestureDockHost> {
   Widget _railAttention(EdgeInsets safe, double createOffset) => Positioned(
     left: safe.left + dockRailMargin + DockBar.railWidth / 2 + 8,
     top: safe.top + dockRailMargin + 12 + createOffset,
-    child: _railAttentionDot(),
-  );
+    child: _railAttentionDot());
 
   /// «Nuevo chat» above the rail: a round piece of the rail's veil, its
   /// icon in the colour of the text. It does not blur: the rail's pill is

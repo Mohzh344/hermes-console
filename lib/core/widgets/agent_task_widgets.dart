@@ -275,8 +275,8 @@ class _TaskRow extends StatelessWidget {
       label: '${_statusWord(s, item.status)}: ${item.isFallbackContent ? s.i18n131ProfileNoDescription : item.content}',
       excludeSemantics: true,
       child: Padding(
-        padding: EdgeInsets.only(
-          left: indent,
+        padding: EdgeInsetsDirectional.only(
+          start: indent,
           top: dense ? 2 : 4,
           bottom: dense ? 2 : 4,
         ),

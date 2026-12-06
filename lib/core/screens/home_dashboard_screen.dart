@@ -3070,7 +3070,7 @@ class _HomeDashboardScreenState extends State<HomeDashboardScreen>
                 : () => showInstanceStatusSheet(context, _active!),
             child: Container(
               constraints: const BoxConstraints(minHeight: 48),
-              alignment: Alignment.centerLeft,
+              alignment: AlignmentDirectional.centerStart,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisSize: MainAxisSize.min,

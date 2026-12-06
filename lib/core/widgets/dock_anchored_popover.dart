@@ -207,8 +207,7 @@ class _DockAnchoredPopoverFrame extends StatelessWidget {
               maxHeight: availableHeight <= 0 ? 0 : availableHeight,
             ),
             child: content,
-          ),
-        ),
+          )),
       ],
     );
   }

@@ -89,7 +89,7 @@ class InstanceKindPicker extends StatelessWidget {
             wrap(
               -1,
               Padding(
-                padding: const EdgeInsets.only(left: 4),
+                padding: const EdgeInsetsDirectional.only(start: 4),
                 child: Semantics(
                   header: true,
                   child: Text(

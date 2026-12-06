@@ -226,9 +226,9 @@ class RoomPendingMessageTile extends StatelessWidget {
     final s = Strings.of(context);
     final colors = Theme.of(context).hermes;
     return Padding(
-      padding: const EdgeInsets.only(
-        left: 56,
-        right: HermesSpace.x3,
+      padding: const EdgeInsetsDirectional.only(
+        start: 56,
+        end: HermesSpace.x3,
         top: 10,
         bottom: 2,
       ),
@@ -491,7 +491,7 @@ class RoomMessageTile extends StatelessWidget {
                   Container(
                     width: 2,
                     height: 16,
-                    margin: const EdgeInsets.only(left: 2, right: 6),
+                    margin: const EdgeInsetsDirectional.only(start: 2, end: 6),
                     decoration: BoxDecoration(
                       color: colors.accent.withValues(alpha: 0.6),
                       borderRadius: BorderRadius.circular(2),
@@ -597,9 +597,9 @@ class RoomMessageTile extends StatelessWidget {
         context,
         Padding(
           key: ValueKey('room-message-${event.eventId}'),
-          padding: EdgeInsets.only(
-            left: 56,
-            right: HermesSpace.x3,
+          padding: EdgeInsetsDirectional.only(
+            start: 56,
+            end: HermesSpace.x3,
             top: entry.firstOfRun ? 10 : 3,
             bottom: 2,
           ),
@@ -693,9 +693,9 @@ class RoomMessageTile extends StatelessWidget {
       context,
       Padding(
         key: ValueKey('room-message-${event.eventId}'),
-        padding: EdgeInsets.only(
-          left: 10,
-          right: 10,
+        padding: EdgeInsetsDirectional.only(
+          start: 10,
+          end: 10,
           top: entry.firstOfRun ? HermesSpace.x3 : HermesSpace.x1,
         ),
         child: ChatMessageFrame(
@@ -752,7 +752,7 @@ class RoomMessageTile extends StatelessWidget {
               : null,
           children: [
             if (!entry.firstOfRun)
-              Align(alignment: Alignment.centerRight, child: _actions(context)),
+              Align(alignment: AlignmentDirectional.centerEnd, child: _actions(context)),
             ?_quoteChip(context),
             card,
             ?summary,
@@ -1278,8 +1278,8 @@ class _RoomRoundDetailState extends State<RoomRoundDetail> {
     final steps = row.live?.steps ?? const <RoomLiveStep>[];
     return Container(
       key: ValueKey('room-round-steps-${row.member.memberId}'),
-      margin: const EdgeInsets.only(left: 14, bottom: 6),
-      padding: const EdgeInsets.only(left: 22),
+      margin: const EdgeInsetsDirectional.only(start: 14, bottom: 6),
+      padding: const EdgeInsetsDirectional.only(start: 22),
       decoration: BoxDecoration(
         border: Border(left: BorderSide(color: colors.divider)),
       ),
@@ -2070,7 +2070,7 @@ class RoomMemberStallBanner extends StatelessWidget {
           ),
           if (onResume != null)
             Align(
-              alignment: Alignment.centerRight,
+              alignment: AlignmentDirectional.centerEnd,
               child: TextButton(
                 key: ValueKey('$id-resume'),
                 onPressed: busy ? null : onResume,

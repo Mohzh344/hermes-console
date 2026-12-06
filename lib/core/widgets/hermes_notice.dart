@@ -844,11 +844,11 @@ class _NoticeLaneState extends State<_NoticeLane>
     );
     // Arriba, bajo la barra de estado: nunca sobre el composer, el teclado ni
     // el dock, que viven abajo.
-    return Positioned(
+    return PositionedDirectional(
       key: const ValueKey('hermes-notice-lane'),
       top: 0,
-      left: 0,
-      right: 0,
+      start: 0,
+      end: 0,
       child: Padding(
         padding: EdgeInsets.fromLTRB(
           16 + padding.left,

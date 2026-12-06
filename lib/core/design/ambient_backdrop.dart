@@ -461,8 +461,8 @@ ThemeData hermesAmbientTheme(ThemeData theme, {GlassLevel? level}) {
                                         ?.shape ??
                                     const StadiumBorder(),
                                 gradient: LinearGradient(
-                                  begin: Alignment.topLeft,
-                                  end: Alignment.bottomRight,
+                                  begin: AlignmentDirectional.topStart,
+                                  end: AlignmentDirectional.bottomEnd,
                                   colors: [colors.accent, end],
                                 ),
                               ),

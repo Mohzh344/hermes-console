@@ -2342,6 +2342,7 @@ class AppTheme {
       scaffoldBackgroundColor: c.background,
       extensions: [c],
       fontFamily: fontFamily,
+      fontFamilyFallback: const ['PlexSansArabic'],
     );
     final controlTextStyle = TextStyle(
       color: c.textPrimary,
@@ -2360,6 +2361,7 @@ class AppTheme {
         surfaceTintColor: Colors.transparent,
         titleTextStyle: TextStyle(
           fontFamily: fontFamily,
+          fontFamilyFallback: const ['PlexSansArabic'],
           color: c.textPrimary,
           fontWeight: FontWeight.w600,
           letterSpacing: 0,
@@ -2596,6 +2598,9 @@ class AppTheme {
           bodyColor: c.textPrimary,
           displayColor: c.textPrimary,
           fontFamily: fontFamily,
+          // Las familias de los temas no cubren el árabe: sin este fallback
+          // cada glifo árabe salta a la fuente del sistema.
+          fontFamilyFallback: const ['PlexSansArabic'],
         ),
         // Spec 080: titles never use the accent colour; accent is reserved
         // for actions and active state.

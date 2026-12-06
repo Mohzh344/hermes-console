@@ -575,10 +575,10 @@ class _GeneratedVideoViewerState extends State<_GeneratedVideoViewer> {
                     ],
                   ),
           ),
-          Positioned(
+          PositionedDirectional(
             top: 0,
-            left: 0,
-            right: 0,
+            start: 0,
+            end: 0,
             child: Row(children: [download, share, const Spacer(), close]),
           ),
         ],

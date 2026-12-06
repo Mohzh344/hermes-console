@@ -186,14 +186,14 @@ class _HermesDetailScaffoldState extends State<HermesDetailScaffold> {
       children: [
         if (widget.eyebrow != null)
           Padding(
-            padding: const EdgeInsets.only(left: 2, top: 6),
+            padding: const EdgeInsetsDirectional.only(start: 2, top: 6),
             child: Align(
-              alignment: Alignment.centerLeft,
+              alignment: AlignmentDirectional.centerStart,
               child: widget.eyebrow!,
             ),
           ),
         Padding(
-          padding: const EdgeInsets.only(left: 2, top: 6),
+          padding: const EdgeInsetsDirectional.only(start: 2, top: 6),
           child: Semantics(
             header: true,
             child: Text(
@@ -208,9 +208,9 @@ class _HermesDetailScaffoldState extends State<HermesDetailScaffold> {
         if (widget.status != null) ...[
           const SizedBox(height: HermesSpace.x1),
           Padding(
-            padding: const EdgeInsets.only(left: 2),
+            padding: const EdgeInsetsDirectional.only(start: 2),
             child: Align(
-              alignment: Alignment.centerLeft,
+              alignment: AlignmentDirectional.centerStart,
               child: widget.status!,
             ),
           ),
@@ -218,7 +218,7 @@ class _HermesDetailScaffoldState extends State<HermesDetailScaffold> {
         if (widget.reason != null && widget.reason!.isNotEmpty) ...[
           const SizedBox(height: HermesSpace.x2),
           Padding(
-            padding: const EdgeInsets.only(left: 2),
+            padding: const EdgeInsetsDirectional.only(start: 2),
             child: Text(
               widget.reason!,
               maxLines: 3,

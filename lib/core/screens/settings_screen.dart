@@ -1599,8 +1599,8 @@ class _ConnectionCard extends StatelessWidget {
             borderRadius: radius,
             border: Border.all(color: colors.accent.withValues(alpha: .45)),
             gradient: LinearGradient(
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
+              begin: AlignmentDirectional.topStart,
+              end: AlignmentDirectional.bottomEnd,
               colors: [
                 colors.accent.withValues(alpha: .42),
                 colors.accent.withValues(alpha: .14),
@@ -3943,7 +3943,7 @@ class _MaintenanceSectionState extends State<_MaintenanceSection> {
             if (_configOutdated) ...[
               const SizedBox(height: 8),
               Align(
-                alignment: Alignment.centerLeft,
+                alignment: AlignmentDirectional.centerStart,
                 child: OutlinedButton.icon(
                   onPressed: _busy ? null : _migrateConfig,
                   icon: Icon(

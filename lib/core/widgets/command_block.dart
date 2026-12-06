@@ -46,7 +46,7 @@ class CommandBlock extends StatelessWidget {
             ),
           ),
           Align(
-            alignment: Alignment.centerRight,
+            alignment: AlignmentDirectional.centerEnd,
             child: TextButton.icon(
               onPressed: () {
                 Clipboard.setData(ClipboardData(text: command));

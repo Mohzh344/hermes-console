@@ -553,8 +553,7 @@ class ReasoningLevelLabels extends StatelessWidget {
                       color: i == active && enabled
                           ? colors.accent
                           : hermesSheetOutline(colors),
-                    ),
-                  ),
+                    )),
                 for (final entry in plan.entries)
                   Positioned(
                     left: entry.value.$1,
@@ -568,8 +567,7 @@ class ReasoningLevelLabels extends StatelessWidget {
                         maxLines: 1,
                         style: styleOf(entry.key == active),
                       ),
-                    ),
-                  ),
+                    )),
               ],
             ),
           );

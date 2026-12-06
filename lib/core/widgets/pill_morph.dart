@@ -435,9 +435,9 @@ class PillMorphSurfaceState extends State<PillMorphSurface>
             widget.scrimOpacity * raw * (1 - (pull / 300).clamp(0.0, 1.0));
         return Stack(
           children: [
-            Positioned(
-              left: 0,
-              right: 0,
+            PositionedDirectional(
+              start: 0,
+              end: 0,
               top: widget.scrimTop ?? 0,
               bottom: 0,
               child: IgnorePointer(

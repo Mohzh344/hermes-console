@@ -410,9 +410,9 @@ class ChatStatusPill extends StatelessWidget {
                       child: Stack(
                         alignment: Alignment.center,
                         children: [
-                          Positioned(
-                            left: 0,
-                            right: 0,
+                          PositionedDirectional(
+                            start: 0,
+                            end: 0,
                             height: 30,
                             child: DecoratedBox(
                               decoration: ShapeDecoration(
@@ -449,7 +449,7 @@ class ChatStatusPill extends StatelessWidget {
       alignment: Alignment.center,
       children: [
         // The visible capsule: slim, centred in the taller hit area.
-        Positioned(left: 0, right: 0, child: visibleCapsule),
+        PositionedDirectional(start: 0, end: 0, child: visibleCapsule),
         Row(mainAxisSize: MainAxisSize.min, children: children),
       ],
     );
@@ -685,7 +685,7 @@ class _ContextZone extends StatelessWidget {
               AnimatedSwitcher(
                 duration: reduceMotion ? Duration.zero : HermesMotion.base,
                 layoutBuilder: (current, previous) => Stack(
-                  alignment: Alignment.centerLeft,
+                  alignment: AlignmentDirectional.centerStart,
                   children: [...previous, ?current],
                 ),
                 child: lead,

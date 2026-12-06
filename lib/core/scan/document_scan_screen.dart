@@ -726,8 +726,7 @@ class _CropEditor extends StatelessWidget {
                         ),
                       ),
                     ),
-                  ),
-                ),
+                  )),
             ],
           ),
         );

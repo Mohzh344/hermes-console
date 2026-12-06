@@ -217,7 +217,7 @@ class AttachmentCard extends StatelessWidget {
   static Widget _compactBadge(Widget badge, {required bool end}) {
     const reach = compactTargetSide + compactBadgeInset;
     return Align(
-      alignment: Alignment.topLeft,
+      alignment: AlignmentDirectional.topStart,
       child: Transform.translate(
         offset: Offset(
           end ? 48 - reach : reach,
@@ -524,9 +524,9 @@ class AttachmentCard extends StatelessWidget {
   Widget _imageStateBadge(BuildContext context) {
     final colors = Theme.of(context).hermes;
     final isError = uploadState == AttachmentUploadState.error;
-    return Positioned(
-      left: 8,
-      right: 8,
+    return PositionedDirectional(
+      start: 8,
+      end: 8,
       bottom: 8,
       child: IgnorePointer(
         child: Container(
@@ -637,8 +637,7 @@ class AttachmentCard extends StatelessWidget {
             ),
           ),
         ),
-      ),
-    );
+      ));
   }
 
   Widget _retryButton(BuildContext context) {
@@ -677,8 +676,7 @@ class AttachmentCard extends StatelessWidget {
             ),
           ),
         ),
-      ),
-    );
+      ));
   }
 }
 
@@ -1648,7 +1646,7 @@ class _GeneratedMediaAttachmentCardState
     return AnimatedSize(
       duration: HermesMotion.base,
       curve: Curves.easeOut,
-      alignment: Alignment.topLeft,
+      alignment: AlignmentDirectional.topStart,
       child: child,
     );
   }
@@ -2045,7 +2043,7 @@ class GeneratedDocumentPreviewCard extends StatelessWidget {
         children: [
           preview,
           Padding(
-            padding: const EdgeInsets.only(top: 2, left: 2),
+            padding: const EdgeInsetsDirectional.only(top: 2, start: 2),
             child: Text(
               size == null ? name : '$name · ${_formatFileBytes(size)}',
               maxLines: 1,

@@ -143,8 +143,8 @@ class HermesLiquid {
         ..style = PaintingStyle.stroke
         ..strokeWidth = rimWidth * 2
         ..shader = LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
+          begin: AlignmentDirectional.topStart,
+          end: AlignmentDirectional.bottomEnd,
           colors: [
             Colors.white.withValues(alpha: rim),
             Colors.white.withValues(alpha: rim * 0.15),

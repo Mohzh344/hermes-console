@@ -53,8 +53,8 @@ class AccentCard extends StatelessWidget {
             : Stack(
                 children: [
                   padded,
-                  Positioned(
-                    left: 0,
+                  PositionedDirectional(
+                    start: 0,
                     top: 0,
                     bottom: 0,
                     width: accentWidth,

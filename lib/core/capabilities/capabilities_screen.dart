@@ -1804,8 +1804,8 @@ class _CapabilitiesScreenState extends State<CapabilitiesScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Padding(
-                    padding: const EdgeInsets.only(
-                      left: HermesSpace.x1,
+                    padding: const EdgeInsetsDirectional.only(
+                      start: HermesSpace.x1,
                       top: HermesSpace.x3,
                       bottom: HermesSpace.x2,
                     ),
@@ -1860,8 +1860,8 @@ class _CapabilitiesScreenState extends State<CapabilitiesScreen> {
       out
         ..add(
           Padding(
-            padding: const EdgeInsets.only(
-              left: HermesSpace.x1,
+            padding: const EdgeInsetsDirectional.only(
+              start: HermesSpace.x1,
               top: HermesSpace.x1,
               bottom: HermesSpace.x2,
             ),

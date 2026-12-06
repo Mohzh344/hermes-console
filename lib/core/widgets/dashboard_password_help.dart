@@ -99,7 +99,7 @@ class _DashboardPasswordHelpState extends State<_DashboardPasswordHelp> {
               const SizedBox(height: HermesSpace.x2),
               Text(s.dashPasswordHelpOthers, style: support),
               Align(
-                alignment: Alignment.centerLeft,
+                alignment: AlignmentDirectional.centerStart,
                 child: TextButton(
                   key: const ValueKey('dashboard-password-by-hand'),
                   onPressed: _toggleByHand,
@@ -120,7 +120,7 @@ class _DashboardPasswordHelpState extends State<_DashboardPasswordHelp> {
                 Text(s.dashPasswordHelpStep2, style: text),
                 const SizedBox(height: HermesSpace.x2),
                 Align(
-                  alignment: Alignment.centerLeft,
+                  alignment: AlignmentDirectional.centerStart,
                   child: TextButton(
                     onPressed: () => unawaited(_openDocs()),
                     child: Text(s.connectInstallHelp),

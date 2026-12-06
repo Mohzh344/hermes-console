@@ -557,8 +557,7 @@ class HomeBoardViewState extends State<HomeBoardView>
       top: rect.top + room,
       width: rect.width,
       height: rect.height,
-      child: child,
-    );
+      child: child);
     final children = <Widget>[
       if (_editing)
         for (final hole in plan.holes)
@@ -607,7 +606,7 @@ class HomeBoardViewState extends State<HomeBoardView>
         if (local != null) rect = (local - _grab) & rect.size;
       }
       children.add(
-        AnimatedPositioned(
+        AnimatedPositionedDirectional(
           key: ValueKey('home-widget-${item.id}'),
           duration: reduced || dragging
               ? Duration.zero
@@ -615,7 +614,7 @@ class HomeBoardViewState extends State<HomeBoardView>
           curve: SoftMotion.spring,
           // The box reaches past the tile by the handle room, so the
           // handles that overhang it can be touched.
-          left: rect.left,
+          start: rect.left,
           top: rect.top,
           width: rect.width + 2 * room,
           height: rect.height + 2 * room,
@@ -691,8 +690,7 @@ class HomeBoardViewState extends State<HomeBoardView>
           fits: (size) => _sizeFits(item.id, size),
           onChanged: (size) => _resize(item.id, size),
         ),
-      ),
-    );
+      ));
   }
 
   Widget _tile(
@@ -854,8 +852,8 @@ class HomeBoardViewState extends State<HomeBoardView>
         children: [
           tile,
           if (handles)
-            Positioned(
-              left: 0,
+            PositionedDirectional(
+              start: 0,
               top: 0,
               child: _Handle(
                 key: ValueKey('home-remove-${item.id}'),
@@ -865,8 +863,8 @@ class HomeBoardViewState extends State<HomeBoardView>
               ),
             ),
           if (handles && spec.sizes.length > 1)
-            Positioned(
-              right: 0,
+            PositionedDirectional(
+              end: 0,
               top: 0,
               child: _Handle(
                 key: ValueKey('home-resize-${item.id}'),
@@ -889,8 +887,7 @@ class HomeBoardViewState extends State<HomeBoardView>
                   overflow: TextOverflow.ellipsis,
                   style: HomeType.label(p),
                 ),
-              ),
-            ),
+              )),
         ],
       ),
     );

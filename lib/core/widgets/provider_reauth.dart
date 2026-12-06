@@ -295,7 +295,7 @@ class ProviderAuthBanner extends StatelessWidget {
               ],
             ),
             Padding(
-              padding: const EdgeInsets.only(right: 8),
+              padding: const EdgeInsetsDirectional.only(end: 8),
               child: Text(
                 providerAuthBody(s, failure),
                 style: Theme.of(context).textTheme.bodySmall,
@@ -303,7 +303,7 @@ class ProviderAuthBanner extends StatelessWidget {
             ),
             const SizedBox(height: 4),
             Align(
-              alignment: Alignment.centerRight,
+              alignment: AlignmentDirectional.centerEnd,
               child: FilledButton.tonalIcon(
                 style: hermesTonalButtonStyle,
                 key: const ValueKey('hr1215-provider-auth-action'),

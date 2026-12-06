@@ -144,7 +144,7 @@ class _BridgeRemovalHelpState extends State<_BridgeRemovalHelp> {
               const SizedBox(height: HermesSpace.x2),
               Text(s.bridgeRemovalKeeps, style: support),
               Align(
-                alignment: Alignment.centerLeft,
+                alignment: AlignmentDirectional.centerStart,
                 child: TextButton(
                   key: const ValueKey('bridge-removal-by-hand'),
                   onPressed: _toggleByHand,

@@ -309,8 +309,8 @@ class AdaptiveListDetailState extends State<AdaptiveListDetail>
               semanticsLabel: widget.listOverlayDismissLabel,
               onDismiss: widget.onDismissListOverlay,
             ),
-          Positioned(
-            left: 0,
+          PositionedDirectional(
+            start: 0,
             top: 0,
             bottom: 0,
             width: widget.listWidth,
@@ -364,8 +364,7 @@ class AdaptiveListDetailState extends State<AdaptiveListDetail>
                       child: list,
                     )
                   : list,
-            ),
-          ),
+            )),
         ],
       );
     }

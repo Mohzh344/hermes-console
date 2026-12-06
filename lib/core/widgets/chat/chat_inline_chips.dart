@@ -465,7 +465,7 @@ class ChatCitationPill extends StatelessWidget {
       ),
     );
     final raised = Padding(
-      padding: EdgeInsets.only(bottom: rise, left: padV, right: padV),
+      padding: EdgeInsetsDirectional.only(bottom: rise, start: padV, end: padV),
       child: pill,
     );
     // Unscaled by its own Text (see ChatFileChip): no whole-MediaQuery read.

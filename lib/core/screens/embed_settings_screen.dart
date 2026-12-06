@@ -74,7 +74,7 @@ class EmbedSettingsScreen extends StatelessWidget {
             ),
             if (consent.anyAllowed)
               Align(
-                alignment: Alignment.centerLeft,
+                alignment: AlignmentDirectional.centerStart,
                 child: TextButton(
                   key: const ValueKey('embed-clear-allowed'),
                   onPressed: () async {

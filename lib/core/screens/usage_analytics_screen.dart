@@ -585,14 +585,14 @@ class _HeroState extends State<_Hero> {
                   final width = constraints.maxWidth - scale;
                   return Stack(
                     children: [
-                      Positioned(
-                        left: 0,
-                        right: 0,
+                      PositionedDirectional(
+                        start: 0,
+                        end: 0,
                         top: 75 - 8,
                         child: guideLine(_format(peak / 2)),
                       ),
-                      Positioned(
-                        left: 0,
+                      PositionedDirectional(
+                        start: 0,
                         top: 0,
                         bottom: 0,
                         width: width,
@@ -657,7 +657,7 @@ class _HeroState extends State<_Hero> {
             Container(height: 1, color: guide),
             const SizedBox(height: 8),
             Padding(
-              padding: const EdgeInsets.only(right: 44),
+              padding: const EdgeInsetsDirectional.only(end: 44),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [

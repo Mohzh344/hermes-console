@@ -255,8 +255,7 @@ class RoomFaceCluster extends StatelessWidget {
                 Positioned(
                   left: i * _step,
                   top: 0,
-                  child: _face(colors, shown[i]),
-                ),
+                  child: _face(colors, shown[i])),
             ],
           ),
         ),
@@ -300,8 +299,8 @@ class RoomFaceCluster extends StatelessWidget {
             still: true,
           ),
           if (_marked(state))
-            Positioned(
-              right: 0,
+            PositionedDirectional(
+              end: 0,
               bottom: 0,
               child: FaceStateDot(
                 key: ValueKey(

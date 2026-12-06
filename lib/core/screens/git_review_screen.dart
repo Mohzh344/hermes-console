@@ -1377,14 +1377,14 @@ class _GitDiffLineRow extends StatelessWidget {
     final number = line.number?.toString() ?? '';
     return Container(
       color: background,
-      padding: const EdgeInsets.only(right: HermesSpace.x3),
+      padding: const EdgeInsetsDirectional.only(end: HermesSpace.x3),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           SizedBox(
             width: gutter + HermesSpace.x3,
             child: Padding(
-              padding: const EdgeInsets.only(left: HermesSpace.x3),
+              padding: const EdgeInsetsDirectional.only(start: HermesSpace.x3),
               child: Text(
                 number,
                 maxLines: 1,

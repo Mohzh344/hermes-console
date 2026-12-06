@@ -1134,9 +1134,9 @@ class _HerdrAgentsViewState extends State<HerdrAgentsView>
               ),
             if (_c.stale)
               Padding(
-                padding: const EdgeInsets.only(
-                  left: HermesSpace.inset,
-                  right: HermesSpace.inset,
+                padding: const EdgeInsetsDirectional.only(
+                  start: HermesSpace.inset,
+                  end: HermesSpace.inset,
                   bottom: HermesSpace.x2,
                 ),
                 child: Text(

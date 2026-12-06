@@ -82,14 +82,13 @@ class MascotCluster extends StatelessWidget {
                       size: size,
                       locked: locked,
                       excludeSemantics: true,
-                    ),
-                  ),
+                    )),
               ],
             ),
           ),
           if (extra > 0)
             Padding(
-              padding: EdgeInsets.only(left: size * 0.08),
+              padding: EdgeInsetsDirectional.only(start: size * 0.08),
               child: Container(
                 key: const ValueKey('mascot-cluster-more'),
                 height: chip,

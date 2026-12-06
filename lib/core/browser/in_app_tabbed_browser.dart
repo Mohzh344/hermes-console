@@ -595,9 +595,9 @@ class _TabStrip extends StatelessWidget {
                 key: const ValueKey('browser-tab-list'),
                 controller: controller,
                 scrollDirection: Axis.horizontal,
-                padding: const EdgeInsets.only(
-                  left: HermesSpace.x2,
-                  right: HermesSpace.x6,
+                padding: const EdgeInsetsDirectional.only(
+                  start: HermesSpace.x2,
+                  end: HermesSpace.x6,
                 ),
                 itemCount: tabs.length,
                 separatorBuilder: (_, _) =>
@@ -714,7 +714,7 @@ class _TabChip extends StatelessWidget {
                     child: SizedBox(
                       height: HermesSpace.tap,
                       child: Padding(
-                        padding: const EdgeInsets.only(left: HermesSpace.x3),
+                        padding: const EdgeInsetsDirectional.only(start: HermesSpace.x3),
                         child: Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [
@@ -924,8 +924,7 @@ class _CountButton extends StatelessWidget {
                   Positioned(
                     top: -HermesSpace.x1,
                     right: -HermesSpace.x1,
-                    child: _Dot(color: live ? colors.error : colors.accent),
-                  ),
+                    child: _Dot(color: live ? colors.error : colors.accent)),
               ],
             ),
           ),
@@ -1273,10 +1272,9 @@ class _TabCard extends StatelessWidget {
                   ),
                   child: _HermesMark(live: live),
                 ),
-              ),
-            ),
-          Positioned(
-            right: 0,
+              )),
+          PositionedDirectional(
+            end: 0,
             top: 0,
             child: Semantics(
               button: true,

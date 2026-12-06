@@ -165,7 +165,7 @@ class ChatSourceRow extends StatelessWidget {
                 horizontal: HermesSpace.x3,
                 vertical: HermesSpace.x2,
               ),
-              child: Align(alignment: Alignment.centerLeft, child: body),
+              child: Align(alignment: AlignmentDirectional.centerStart, child: body),
             ),
           ),
         ),

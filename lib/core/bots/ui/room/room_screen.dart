@@ -3958,10 +3958,10 @@ class RoomScreenState extends State<RoomScreen> with WidgetsBindingObserver {
       body: Stack(
         children: [
           _body(s, colors, round, view, detailOpen),
-          Positioned(
+          PositionedDirectional(
             top: 0,
-            left: 0,
-            right: 0,
+            start: 0,
+            end: 0,
             child: RoomHeaderBar(
               title: widget.displayName ?? _room.name,
               status: summary,
@@ -4017,11 +4017,11 @@ class RoomScreenState extends State<RoomScreen> with WidgetsBindingObserver {
               ))
                 ValueListenableBuilder<double>(
                   valueListenable: _composerExtent,
-                  builder: (context, extent, child) => Positioned(
+                  builder: (context, extent, child) => PositionedDirectional(
                     // Above the notch tab.
                     bottom: extent + 8 + kChatNotchHeight,
-                    left: 0,
-                    right: 0,
+                    start: 0,
+                    end: 0,
                     child: child!,
                   ),
                   child: Center(
@@ -4043,10 +4043,10 @@ class RoomScreenState extends State<RoomScreen> with WidgetsBindingObserver {
                     ),
                   ),
                 ),
-                Positioned(
+                PositionedDirectional(
                   top: _headerInset + 4,
-                  left: 8,
-                  right: 8,
+                  start: 8,
+                  end: 8,
                   child: ConstrainedBox(
                     constraints: BoxConstraints(
                       maxHeight: math.max(120, available * 0.55),
@@ -4094,9 +4094,9 @@ class RoomScreenState extends State<RoomScreen> with WidgetsBindingObserver {
               // only: the slot above it, where the notch rides, stays bare.
               ValueListenableBuilder<double>(
                 valueListenable: _composerExtent,
-                builder: (context, extent, child) => Positioned(
-                  left: 0,
-                  right: 0,
+                builder: (context, extent, child) => PositionedDirectional(
+                  start: 0,
+                  end: 0,
                   bottom: 0,
                   height: math.max(0, extent - kComposerFadeHeight),
                   child: child!,
@@ -4105,9 +4105,9 @@ class RoomScreenState extends State<RoomScreen> with WidgetsBindingObserver {
                   key: ValueKey('room-foot-scrim'),
                 ),
               ),
-              Positioned(
-                left: 0,
-                right: 0,
+              PositionedDirectional(
+                start: 0,
+                end: 0,
                 bottom: 0,
                 child: ExtentReporter(
                   onExtent: _setComposerExtent,
@@ -4157,9 +4157,9 @@ class RoomScreenState extends State<RoomScreen> with WidgetsBindingObserver {
               // after the bottom stack.
               ValueListenableBuilder<double>(
                 valueListenable: _composerExtent,
-                builder: (context, extent, child) => Positioned(
-                  left: 0,
-                  right: 0,
+                builder: (context, extent, child) => PositionedDirectional(
+                  start: 0,
+                  end: 0,
                   bottom: math.max(0, extent - kComposerFadeHeight),
                   height: kChatNotchSlotHeight,
                   child: child!,

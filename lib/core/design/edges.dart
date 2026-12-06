@@ -195,10 +195,10 @@ class HermesStickyControls extends StatelessWidget {
       children: [
         child,
         // The header's scrim, carried on behind the controls.
-        Positioned(
+        PositionedDirectional(
           top: 0,
-          left: 0,
-          right: 0,
+          start: 0,
+          end: 0,
           height: extent + 14,
           child: IgnorePointer(
             child: DecoratedBox(
@@ -217,10 +217,10 @@ class HermesStickyControls extends StatelessWidget {
             ),
           ),
         ),
-        Positioned(
+        PositionedDirectional(
           top: gap,
-          left: 14,
-          right: 14,
+          start: 14,
+          end: 14,
           height: extent - gap,
           child: RepaintBoundary(child: Center(child: controls)),
         ),
@@ -419,7 +419,7 @@ class HermesFadedEnd extends StatelessWidget {
     fit: StackFit.expand,
     children: [
       HermesOpenTopClip(child: child),
-      const Positioned(left: 0, right: 0, bottom: 0, child: HermesBottomFade()),
+      const PositionedDirectional(start: 0, end: 0, bottom: 0, child: HermesBottomFade()),
     ],
   );
 }

@@ -328,8 +328,8 @@ class _HerdrAgentDetailState extends State<HerdrAgentDetail> {
               children: [
                 Positioned.fill(child: content),
                 if (!_atEnd && controller.detailLoaded)
-                  Positioned(
-                    right: 0,
+                  PositionedDirectional(
+                    end: 0,
                     bottom: 0,
                     child: HerdrGelButton(
                       key: const ValueKey('hda-jump-end'),

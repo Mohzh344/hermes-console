@@ -1558,7 +1558,7 @@ Future<T?> showHermesFormDialog<T>({
             ),
             Flexible(
               child: SingleChildScrollView(
-                padding: const EdgeInsets.only(top: 10, right: 4),
+                padding: const EdgeInsetsDirectional.only(top: 10, end: 4),
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.stretch,

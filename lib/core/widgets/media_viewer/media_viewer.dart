@@ -811,9 +811,9 @@ class _MediaViewerScreenState extends State<MediaViewerScreen> {
               ),
             ),
             if (zoomable)
-              Positioned(
-                left: 0,
-                right: 0,
+              PositionedDirectional(
+                start: 0,
+                end: 0,
                 bottom: HermesSpace.x3,
                 child: Center(
                   child: _ZoomBar(

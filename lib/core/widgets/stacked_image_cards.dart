@@ -265,10 +265,10 @@ class _StackedImageCardsState extends State<StackedImageCards>
             final cards = <Widget>[
               // Furthest first, so the nearer ones paint over it.
               for (var depth = behind; depth >= 1; depth--)
-                Positioned(
+                PositionedDirectional(
                   key: ValueKey('image-stack-behind-$depth'),
                   top: top,
-                  left: 0,
+                  start: 0,
                   width: w,
                   height: h,
                   child: Transform(
@@ -298,9 +298,9 @@ class _StackedImageCardsState extends State<StackedImageCards>
                     ),
                   ),
                 ),
-              Positioned(
+              PositionedDirectional(
                 top: top,
-                left: 0,
+                start: 0,
                 width: w,
                 height: h,
                 child: AnimatedBuilder(

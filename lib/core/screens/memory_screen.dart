@@ -760,8 +760,8 @@ class _MemoryScreenState extends State<MemoryScreen>
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Padding(
-          padding: const EdgeInsets.only(
-            left: HermesSpace.x1,
+          padding: const EdgeInsetsDirectional.only(
+            start: HermesSpace.x1,
             bottom: HermesSpace.x2,
           ),
           child: Text(

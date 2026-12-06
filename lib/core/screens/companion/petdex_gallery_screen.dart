@@ -447,7 +447,7 @@ class _PetdexThumb extends StatelessWidget {
             child: Image.network(
               url,
               fit: BoxFit.none,
-              alignment: Alignment.topLeft,
+              alignment: AlignmentDirectional.topStart,
               filterQuality: FilterQuality.medium,
               gaplessPlayback: true,
               loadingBuilder: (context, child, progress) =>

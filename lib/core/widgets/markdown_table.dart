@@ -624,7 +624,7 @@ class ChatTableSkeleton extends StatelessWidget {
                 Expanded(
                   flex: (_bars[c] * 10).round(),
                   child: Align(
-                    alignment: Alignment.centerLeft,
+                    alignment: AlignmentDirectional.centerStart,
                     child: FractionallySizedBox(
                       widthFactor: r == 0 ? 0.7 : 1,
                       child: DecoratedBox(
@@ -650,7 +650,7 @@ class ChatTableSkeleton extends StatelessWidget {
             ? math.min(_width, constraints.maxWidth)
             : _width;
         return Align(
-          alignment: Alignment.centerLeft,
+          alignment: AlignmentDirectional.centerStart,
           child: Semantics(
             container: true,
             label: Localizations.of<Strings>(

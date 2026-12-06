@@ -26,7 +26,7 @@ class ReasoningBlock extends StatelessWidget {
   Widget build(BuildContext context) {
     if (reasoning.trim().isEmpty) return const SizedBox.shrink();
     return Padding(
-      padding: const EdgeInsets.only(left: 2, right: 8, bottom: 4),
+      padding: const EdgeInsetsDirectional.only(start: 2, end: 8, bottom: 4),
       child: ReasoningPanel(text: reasoning, live: inProgress),
     );
   }

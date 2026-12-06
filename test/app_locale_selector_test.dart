@@ -14,6 +14,7 @@ void main() {
     const expected = {
       'es': 'Español',
       'en': 'English',
+      'ar': 'العربية',
       'zh': '中文',
       'pt': 'Português (Brasil)',
       'de': 'Deutsch',

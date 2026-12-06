@@ -288,9 +288,9 @@ class _QrScanViewState extends State<QrScanView> with TickerProviderStateMixin {
           ),
           SafeArea(
             child: Padding(
-              padding: const EdgeInsets.only(left: kOnbGutter - 8, top: 8),
+              padding: const EdgeInsetsDirectional.only(start: kOnbGutter - 8, top: 8),
               child: Align(
-                alignment: Alignment.topLeft,
+                alignment: AlignmentDirectional.topStart,
                 child: OnbBack(onDark: true, onTap: widget.onBack),
               ),
             ),

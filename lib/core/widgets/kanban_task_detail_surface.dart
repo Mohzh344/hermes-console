@@ -223,7 +223,7 @@ class _KanbanTaskDetailSurfaceState extends State<KanbanTaskDetailSurface> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Padding(
-            padding: const EdgeInsets.only(left: 2, top: 6),
+            padding: const EdgeInsetsDirectional.only(start: 2, top: 6),
             child: Semantics(
               header: true,
               child: Text(
@@ -236,9 +236,9 @@ class _KanbanTaskDetailSurfaceState extends State<KanbanTaskDetailSurface> {
           ),
           const SizedBox(height: HermesSpace.x1),
           Padding(
-            padding: const EdgeInsets.only(left: 2),
+            padding: const EdgeInsetsDirectional.only(start: 2),
             child: Align(
-              alignment: Alignment.centerLeft,
+              alignment: AlignmentDirectional.centerStart,
               child: HermesStatusText(
                 key: const ValueKey('kanban-detail-status'),
                 label: statusLabel(s, task.status),
@@ -743,7 +743,7 @@ class _KanbanTaskDetailSurfaceState extends State<KanbanTaskDetailSurface> {
           ),
         if (events.length > 5)
           Align(
-            alignment: Alignment.centerLeft,
+            alignment: AlignmentDirectional.centerStart,
             child: TextButton(
               key: const ValueKey('kanban-events-show-all'),
               style: TextButton.styleFrom(minimumSize: const Size(48, 44)),
@@ -960,7 +960,7 @@ class _DiagnosticTile extends StatelessWidget {
           ),
           const SizedBox(height: 4),
           Padding(
-            padding: const EdgeInsets.only(left: 12),
+            padding: const EdgeInsetsDirectional.only(start: 12),
             child: SelectableText(
               diagnostic.detail,
               scrollPhysics: _pageOwnsDrag,

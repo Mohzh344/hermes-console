@@ -886,8 +886,7 @@ class _RoomCard extends StatelessWidget {
                 size: faceSize,
                 entrance: false,
                 style: LivingBotFaceStyle.dots,
-              ),
-            ),
+              )),
           if (extra > 0)
             Positioned(
               left: step * shown.length,
@@ -908,8 +907,7 @@ class _RoomCard extends StatelessWidget {
                     fontWeight: FontWeight.w700,
                   ),
                 ),
-              ),
-            ),
+              )),
         ],
       ),
     );

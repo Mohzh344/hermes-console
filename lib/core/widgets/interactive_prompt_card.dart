@@ -729,7 +729,7 @@ class _InteractivePromptCardState extends State<InteractivePromptCard> {
             Expanded(child: _questionText(question.question, colors)),
             if (locked)
               Padding(
-                padding: const EdgeInsets.only(left: 8, top: 2),
+                padding: const EdgeInsetsDirectional.only(start: 8, top: 2),
                 child: Icon(
                   HIcons.lock_outline,
                   size: 14,
@@ -797,7 +797,7 @@ class _InteractivePromptCardState extends State<InteractivePromptCard> {
           style: OutlinedButton.styleFrom(
             minimumSize: const Size.fromHeight(componentMinimumTapTarget),
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-            alignment: Alignment.centerLeft,
+            alignment: AlignmentDirectional.centerStart,
             backgroundColor: selected
                 ? colors.accent.withAlpha(34)
                 : colors.surfaceVariant,
@@ -830,7 +830,7 @@ class _InteractivePromptCardState extends State<InteractivePromptCard> {
               ),
               if (recommended)
                 Container(
-                  margin: const EdgeInsets.only(left: 8),
+                  margin: const EdgeInsetsDirectional.only(start: 8),
                   padding: const EdgeInsets.symmetric(
                     horizontal: 7,
                     vertical: 2,

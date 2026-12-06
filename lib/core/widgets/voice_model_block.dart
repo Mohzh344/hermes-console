@@ -467,7 +467,7 @@ class _VoiceModelBlockState extends State<VoiceModelBlock> {
                     ],
                   ),
                   const SizedBox(height: HermesSpace.x2),
-                  Align(alignment: Alignment.centerRight, child: action),
+                  Align(alignment: AlignmentDirectional.centerEnd, child: action),
                 ],
               );
             }

@@ -3324,9 +3324,9 @@ class _MissionControlScreenState extends State<MissionControlScreen>
                     fit: StackFit.expand,
                     children: [
                       HermesOpenTopClip(child: body),
-                      const Positioned(
-                        left: 0,
-                        right: 0,
+                      const PositionedDirectional(
+                        start: 0,
+                        end: 0,
                         bottom: 0,
                         child: HermesBottomFade(
                           key: ValueKey('dock-body-fade'),

@@ -715,9 +715,9 @@ class _SshTerminalDockState extends State<SshTerminalDock>
                         ),
                         // The page dots, on the pill's lower edge.
                         if (!widget.dense && pages.length > 1)
-                          Positioned(
-                            left: 0,
-                            right: 0,
+                          PositionedDirectional(
+                            start: 0,
+                            end: 0,
                             bottom: HermesSpace.x1,
                             child: IgnorePointer(
                               child: _PageDots(

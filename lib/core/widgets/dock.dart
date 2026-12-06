@@ -582,16 +582,14 @@ class _DockState extends State<Dock>
                   child: SingleChildScrollView(
                     child: RepaintBoundary(child: bar),
                   ),
-                ),
-              )
+                ))
             else
               Positioned(
                 left: dockSideMargin,
                 right: dockSideMargin,
                 bottom: dockBottom,
                 // Press and indicator animations repaint only the bar.
-                child: RepaintBoundary(child: bar),
-              ),
+                child: RepaintBoundary(child: bar)),
           ],
         );
       },
@@ -681,8 +679,7 @@ class _DockState extends State<Dock>
                         focusNode: index == 0 ? _firstOrbitFocus : null,
                         progress: progress,
                         onTap: () => _run(orbits[index].onTap),
-                      ),
-                    );
+                      ));
                   }
                   return _positionedOrb(
                     plusCenter: plusCenter,
@@ -788,8 +785,7 @@ class _DockState extends State<Dock>
   }) => Positioned(
     left: plusCenter.dx - 24,
     top: finalCenterY - 28 + (plusCenter.dy - finalCenterY) * (1 - value),
-    child: child,
-  );
+    child: child);
 
   double _staggered(double value, double delay) {
     if (_duration(context) == Duration.zero) return value == 0 ? 0 : 1;

@@ -1094,8 +1094,7 @@ class _SegmentedContextBar extends StatelessWidget {
                         bottom: 0,
                         child: ColoredBox(
                           color: _categoryColor(context, category.id, index),
-                        ),
-                      ),
+                        )),
                     );
                     left += width;
                   }
@@ -1165,7 +1164,7 @@ class _ContextCategoryRow extends StatelessWidget {
                   ),
                   const SizedBox(height: 3),
                   Padding(
-                    padding: const EdgeInsets.only(left: 18),
+                    padding: const EdgeInsetsDirectional.only(start: 18),
                     child: valueWidget,
                   ),
                 ],

@@ -144,7 +144,7 @@ class _KanbanHeaderRowState extends State<KanbanHeaderRow> {
           children: [
             Expanded(
               child: Padding(
-                padding: const EdgeInsets.only(left: HermesSpace.x2),
+                padding: const EdgeInsetsDirectional.only(start: HermesSpace.x2),
                 child: Text(
                   s.kanbanSkinCount(widget.count),
                   key: const ValueKey('kanban-skin-count'),

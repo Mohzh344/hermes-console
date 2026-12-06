@@ -661,9 +661,9 @@ class _LineAction {
                     ),
                     child: Padding(
                       padding: switch (form) {
-                        _LineActionForm.full => const EdgeInsets.only(
-                          left: _chipStart,
-                          right: _chipEnd,
+                        _LineActionForm.full => const EdgeInsetsDirectional.only(
+                          start: _chipStart,
+                          end: _chipEnd,
                         ),
                         _LineActionForm.word => const EdgeInsets.symmetric(
                           horizontal: _chipEnd,
@@ -975,9 +975,9 @@ class _EndPill extends StatelessWidget {
                     ),
                     child: Padding(
                       padding: switch (form) {
-                        _EndPillForm.full => const EdgeInsets.only(
-                          left: _fullStart,
-                          right: _fullEnd,
+                        _EndPillForm.full => const EdgeInsetsDirectional.only(
+                          start: _fullStart,
+                          end: _fullEnd,
                         ),
                         _EndPillForm.word => const EdgeInsets.symmetric(
                           horizontal: _wordSide,

@@ -338,7 +338,7 @@ class _HermesScheduleBuilderState extends State<HermesScheduleBuilder> {
         title: Text(s.schTitle),
         actions: [
           Padding(
-            padding: const EdgeInsets.only(right: 8),
+            padding: const EdgeInsetsDirectional.only(end: 8),
             child: IconButton.filled(
               key: const ValueKey('schedule-apply'),
               tooltip: s.schApply,

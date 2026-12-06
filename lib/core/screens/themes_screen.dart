@@ -688,7 +688,7 @@ class _ThemeFamilyRow extends StatelessWidget {
                 identity,
                 const SizedBox(height: 7),
                 Align(
-                  alignment: Alignment.centerRight,
+                  alignment: AlignmentDirectional.centerEnd,
                   child: controls(showLabels: !largeText),
                 ),
               ],
@@ -811,7 +811,7 @@ class _ThemeSwatch extends StatelessWidget {
       border: Border.all(color: colors.divider),
     ),
     child: Align(
-      alignment: Alignment.bottomRight,
+      alignment: AlignmentDirectional.bottomEnd,
       child: Container(
         width: 12,
         height: 12,

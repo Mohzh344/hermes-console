@@ -97,7 +97,7 @@ class _SessionBranchesScreenState extends State<SessionBranchesScreen> {
           if (widget.onLoadMore != null) ...[
             const SizedBox(height: 12),
             Align(
-              alignment: Alignment.centerLeft,
+              alignment: AlignmentDirectional.centerStart,
               child: TextButton(
                 onPressed: _loading ? null : _loadMore,
                 child: Text(

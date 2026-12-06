@@ -399,7 +399,7 @@ class _MascotasBodyState extends State<_MascotasBody> {
           builder: (context, _) =>
               visiblePresence.showsEverywhere && _mascotPrefs.moved
               ? Align(
-                  alignment: Alignment.centerLeft,
+                  alignment: AlignmentDirectional.centerStart,
                   child: Padding(
                     padding: const EdgeInsets.only(top: 6),
                     child: TextButton.icon(
@@ -461,7 +461,7 @@ class _MascotasBodyState extends State<_MascotasBody> {
             children: [
               if (selectedCompanion != null) ...[
                 Align(
-                  alignment: Alignment.centerLeft,
+                  alignment: AlignmentDirectional.centerStart,
                   child: Text(
                     Strings.of(context).petAnimationSpeed,
                     style: TextStyle(
@@ -493,7 +493,7 @@ class _MascotasBodyState extends State<_MascotasBody> {
                 const SizedBox(height: 8),
               ],
               Align(
-                alignment: Alignment.centerLeft,
+                alignment: AlignmentDirectional.centerStart,
                 child: TextButton.icon(
                   onPressed: _openPlayground,
                   icon: const Icon(HIcons.open_in_full, size: 18),
@@ -693,8 +693,8 @@ class _MascotasBodyState extends State<_MascotasBody> {
   // compacto original de esta pantalla (spec 028 A-213).
   Widget _sectionLabel(String text) => HermesSectionHeader(
     text,
-    padding: const EdgeInsets.only(
-      left: HermesSpace.x1,
+    padding: const EdgeInsetsDirectional.only(
+      start: HermesSpace.x1,
       bottom: HermesSpace.x2,
     ),
   );
@@ -977,8 +977,8 @@ class _AnimationTester extends StatelessWidget {
       children: [
         if (pet == null)
           Padding(
-            padding: const EdgeInsets.only(
-              left: HermesSpace.x1,
+            padding: const EdgeInsetsDirectional.only(
+              start: HermesSpace.x1,
               bottom: HermesSpace.x2,
             ),
             child: Text(

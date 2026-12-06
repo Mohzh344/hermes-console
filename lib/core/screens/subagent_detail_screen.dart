@@ -1132,7 +1132,7 @@ class _SubagentDetailScreenState extends State<SubagentDetailScreen>
           if (_steerNotice != null) ...[
             const SizedBox(height: HermesSpace.x2),
             Padding(
-              padding: const EdgeInsets.only(left: 6),
+              padding: const EdgeInsetsDirectional.only(start: 6),
               child: HermesStatusText(
                 key: const ValueKey('subagent-steer-notice'),
                 label: _steerNotice!,
@@ -1324,7 +1324,7 @@ class _LiveDot extends StatelessWidget {
     return Container(
       width: 7,
       height: 7,
-      margin: const EdgeInsets.only(right: 4),
+      margin: const EdgeInsetsDirectional.only(end: 4),
       decoration: BoxDecoration(
         color: active ? colors.error : colors.textDisabled,
         shape: BoxShape.circle,
@@ -1446,7 +1446,7 @@ class _LivePanel extends StatelessWidget {
                       ),
                     if (value.available && value.lines.isNotEmpty)
                       Align(
-                        alignment: Alignment.centerLeft,
+                        alignment: AlignmentDirectional.centerStart,
                         child: TextButton(
                           key: const ValueKey('subagent-live-open'),
                           onPressed: onOpen,
@@ -2151,7 +2151,7 @@ class _SubagentTranscriptPageState extends State<SubagentTranscriptPage> {
           title: widget.title,
           actions: [
             Padding(
-              padding: const EdgeInsets.only(right: 12),
+              padding: const EdgeInsetsDirectional.only(end: 12),
               child: Center(
                 child: HermesTag(
                   label: s.subagentUiTranscriptReadOnly,

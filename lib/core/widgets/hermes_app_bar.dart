@@ -471,9 +471,9 @@ class _HeaderScrim extends StatelessWidget {
             fit: StackFit.expand,
             children: [
               if (!glass)
-                Positioned(
-                  left: 0,
-                  right: 0,
+                PositionedDirectional(
+                  start: 0,
+                  end: 0,
                   top: 0,
                   bottom: -HermesAppBar.scrimTail,
                   child: DecoratedBox(
@@ -511,8 +511,7 @@ class _HeaderScrim extends StatelessWidget {
                       ],
                     ),
                   ),
-                ),
-              ),
+                )),
             ],
           );
         },
@@ -920,9 +919,9 @@ class _ActionsPill extends StatelessWidget {
       height: 48,
       child: Stack(
         children: [
-          Positioned(
-            left: 0,
-            right: 0,
+          PositionedDirectional(
+            start: 0,
+            end: 0,
             top: (48 - HermesAppBar.pieceSize) / 2,
             bottom: (48 - HermesAppBar.pieceSize) / 2,
             child: const HermesFloatingSurface(

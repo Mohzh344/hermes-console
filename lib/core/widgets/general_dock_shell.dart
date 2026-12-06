@@ -364,9 +364,9 @@ class _AdaptiveDockBody extends StatelessWidget {
         fit: StackFit.expand,
         children: [
           HermesOpenTopClip(child: body(contentBehindDock ? clearance : 0)),
-          const Positioned(
-            left: 0,
-            right: 0,
+          const PositionedDirectional(
+            start: 0,
+            end: 0,
             bottom: 0,
             child: HermesBottomFade(key: ValueKey('dock-body-fade')),
           ),
@@ -395,7 +395,7 @@ class _AdaptiveDockBody extends StatelessWidget {
       context: context,
       removeLeft: true,
       child: Padding(
-        padding: EdgeInsets.only(left: dockRailFootprint(context)),
+        padding: EdgeInsetsDirectional.only(start: dockRailFootprint(context)),
         child: constrained
             ? Center(
                 child: ConstrainedBox(

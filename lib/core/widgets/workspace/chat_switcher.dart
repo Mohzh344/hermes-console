@@ -404,9 +404,9 @@ class _AgentFace extends StatelessWidget {
                     size: ChatSwitcherRail.faceSize,
                   ),
                   if (markColor != null)
-                    Positioned(
+                    PositionedDirectional(
                       top: 0,
-                      right: 0,
+                      end: 0,
                       child: Container(
                         key: ValueKey('chat-switcher-mark-${agent.owner}'),
                         width: HermesSpace.x3 - HermesSpace.x1,
@@ -431,8 +431,7 @@ class _AgentFace extends StatelessWidget {
                         key: ValueKey('chat-switcher-badge-${agent.owner}'),
                         count: count,
                         more: agent.more,
-                      ),
-                    ),
+                      )),
                 ],
               ),
             ),
@@ -606,8 +605,7 @@ class _ChatSwitcherPanelRoute extends PopupRoute<void> {
                 child: builder(context),
               ),
             ),
-          ),
-        ),
+          )),
       ],
     );
   }

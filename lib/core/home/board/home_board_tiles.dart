@@ -320,8 +320,7 @@ class HomeFace extends StatelessWidget {
                     width: _ringWidth,
                   ),
                 ),
-              ),
-            ),
+              )),
           face,
           if (dot != null)
             PositionedDirectional(
@@ -402,8 +401,8 @@ class _FaceStack extends StatelessWidget {
           child: Stack(
             children: [
               for (final (i, profile) in shown.indexed)
-                PositionedDirectional(
-                  start: i * (size - overlap),
+                Positioned(
+                  left: i * (size - overlap),
                   child: LivingBotFace(
                     profileName: profile,
                     profile: t.data.profileFor(profile),
@@ -414,8 +413,7 @@ class _FaceStack extends StatelessWidget {
                     stateMark: false,
                     style: LivingBotFaceStyle.dots,
                     signal: BotFaceSignal.idle,
-                  ),
-                ),
+                  )),
             ],
           ),
         ),

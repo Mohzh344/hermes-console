@@ -51,7 +51,7 @@ class _SheetTitle extends StatelessWidget {
           ),
           if (trailing != null) ...[
             const SizedBox(width: 8),
-            Padding(padding: const EdgeInsets.only(right: 8), child: trailing),
+            Padding(padding: const EdgeInsetsDirectional.only(end: 8), child: trailing),
           ],
           if (onClose != null)
             IconButton(
@@ -700,7 +700,7 @@ class _Group extends StatelessWidget {
           for (var i = 0; i < children.length; i++) ...[
             if (i > 0)
               Padding(
-                padding: const EdgeInsets.only(left: 16),
+                padding: const EdgeInsetsDirectional.only(start: 16),
                 child: Divider(height: 0.8, thickness: 0.8, color: p.hairline),
               ),
             children[i],

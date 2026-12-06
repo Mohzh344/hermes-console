@@ -618,6 +618,7 @@ class AppLocales {
     AppLocaleOption('system', 'Sistema', null),
     AppLocaleOption('es', 'Español', Locale('es')),
     AppLocaleOption('en', 'English', Locale('en')),
+    AppLocaleOption('ar', 'العربية', Locale('ar')),
     AppLocaleOption('zh', '中文', Locale('zh')),
     AppLocaleOption('pt', 'Português (Brasil)', Locale('pt')),
     AppLocaleOption('de', 'Deutsch', Locale('de')),

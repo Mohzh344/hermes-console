@@ -18186,10 +18186,10 @@ class _ChatScreenState extends State<ChatScreen>
                                   child: _buildBody(),
                                 ),
                               ),
-                              Positioned(
+                              PositionedDirectional(
                                 top: 0,
-                                left: 0,
-                                right: 0,
+                                start: 0,
+                                end: 0,
                                 child: Column(
                                   mainAxisSize: MainAxisSize.min,
                                   crossAxisAlignment:
@@ -18216,9 +18216,9 @@ class _ChatScreenState extends State<ChatScreen>
                               // their measured reserve above the composer.
                               ValueListenableBuilder<double>(
                                 valueListenable: _bottomBarsExtent,
-                                builder: (context, bars, child) => Positioned(
-                                  left: 0,
-                                  right: 0,
+                                builder: (context, bars, child) => PositionedDirectional(
+                                  start: 0,
+                                  end: 0,
                                   // Rides just above the composer.
                                   bottom: bars + HermesSpace.x1,
                                   child: child!,
@@ -18345,9 +18345,9 @@ class _ChatScreenState extends State<ChatScreen>
                               if (_chat.pendingInteractivePrompt != null)
                                 ValueListenableBuilder<double>(
                                   valueListenable: _bottomBarsExtent,
-                                  builder: (context, bars, child) => Positioned(
-                                    left: 0,
-                                    right: 0,
+                                  builder: (context, bars, child) => PositionedDirectional(
+                                    start: 0,
+                                    end: 0,
                                     top: 0,
                                     bottom: bars,
                                     child: child!,
@@ -18594,10 +18594,10 @@ class _ChatScreenState extends State<ChatScreen>
             // At 320 dp with large type the decision can use nearly all the
             // room above input. Keep the floating header out of its way.
             if (!_approvalNeedsCompactNavigation)
-            Positioned(
+            PositionedDirectional(
               top: 0,
-              left: 0,
-              right: 0,
+              start: 0,
+              end: 0,
               child: HermesGlassStrip(
                 priority: 1,
                 child: Stack(
@@ -21925,9 +21925,9 @@ class _ChatScreenState extends State<ChatScreen>
             ),
           ),
           if (voice != null && _voiceInThisChat)
-            Positioned(
-              left: 0,
-              right: 0,
+            PositionedDirectional(
+              start: 0,
+              end: 0,
               bottom: 0,
               child: ListenableBuilder(
                 listenable: Listenable.merge([
@@ -22403,8 +22403,8 @@ class _ChatScreenState extends State<ChatScreen>
               ),
               child: Align(
                 alignment: role == 'user'
-                    ? Alignment.centerRight
-                    : Alignment.centerLeft,
+                    ? AlignmentDirectional.centerEnd
+                    : AlignmentDirectional.centerStart,
                 child: MessageReactionBar(
                   key: ValueKey('message-reactions-$rowId'),
                   reactions: reactions,
@@ -23713,9 +23713,9 @@ class _EditQueuedEntrySheetState extends State<_EditQueuedEntrySheet> {
     return Stack(
       children: [
         body,
-        Positioned(
-          left: 16,
-          right: 16,
+        PositionedDirectional(
+          start: 16,
+          end: 16,
           bottom: 18,
           child: Wrap(
             alignment: WrapAlignment.end,
@@ -24661,9 +24661,9 @@ class _ErrorBubbleState extends State<ChatErrorBubble> {
             widget.error.contains('\n'));
 
     return Padding(
-      padding: const EdgeInsets.only(
-        left: HermesSpace.x3,
-        right: 56,
+      padding: const EdgeInsetsDirectional.only(
+        start: HermesSpace.x3,
+        end: 56,
         top: 11,
         bottom: 3,
       ),
@@ -25077,9 +25077,9 @@ class _PlannedErrorCardState extends State<_PlannedErrorCard>
     final secondary = actions.skip(1).toList(growable: false);
 
     return Padding(
-      padding: const EdgeInsets.only(
-        left: HermesSpace.x3,
-        right: 56,
+      padding: const EdgeInsetsDirectional.only(
+        start: HermesSpace.x3,
+        end: 56,
         top: 11,
         bottom: 3,
       ),
@@ -25366,7 +25366,7 @@ class _AssistantMessageWithMark extends StatelessWidget {
         // lleva el slice de cierre, no cada fragmento.
         if (slice?.showFooter ?? true)
           Padding(
-            padding: const EdgeInsets.only(left: 14, bottom: HermesSpace.x1),
+            padding: const EdgeInsetsDirectional.only(start: 14, bottom: HermesSpace.x1),
             child: Text(
               markLabel,
               style: TextStyle(fontSize: 10, color: colors.textTertiary),
@@ -26282,14 +26282,14 @@ class _SystemBlobChip extends StatelessWidget {
     final theme = Theme.of(context);
     final colors = theme.hermes;
     return Padding(
-      padding: const EdgeInsets.only(
-        left: 56,
-        right: HermesSpace.x3,
+      padding: const EdgeInsetsDirectional.only(
+        start: 56,
+        end: HermesSpace.x3,
         top: 11,
         bottom: 3,
       ),
       child: Align(
-        alignment: Alignment.centerRight,
+        alignment: AlignmentDirectional.centerEnd,
         child: GestureDetector(
           onLongPress: () {
             Clipboard.setData(ClipboardData(text: raw));
@@ -26458,7 +26458,7 @@ class _ProcessNotificationRowState extends State<_ProcessNotificationRow> {
           ),
           if (_expanded)
             Container(
-              margin: const EdgeInsets.only(left: 28, top: 2, bottom: 6),
+              margin: const EdgeInsetsDirectional.only(start: 28, top: 2, bottom: 6),
               padding: const EdgeInsets.all(10),
               constraints: const BoxConstraints(maxHeight: 320),
               decoration: BoxDecoration(
@@ -26758,9 +26758,9 @@ class _UserMessage extends StatelessWidget {
       selectionIdentity: chatSelectionIdentity(metadata),
       child: Padding(
         key: const ValueKey('user-turn-row'),
-        padding: EdgeInsets.only(
-          left: 56,
-          right: HermesSpace.x3,
+        padding: EdgeInsetsDirectional.only(
+          start: 56,
+          end: HermesSpace.x3,
           top: compact ? 5 : 11,
           bottom: compact ? 1 : 3,
         ),
@@ -26772,7 +26772,7 @@ class _UserMessage extends StatelessWidget {
               child: SpringIn(
                 animate: status != null,
                 scaleFrom: 0.92,
-                alignment: Alignment.centerRight,
+                alignment: AlignmentDirectional.centerEnd,
                 child: _BubbleSizeReporter(
                 holder: bubbleSize,
                 // Always present (painter or not), so marking the bubble
@@ -26895,9 +26895,9 @@ class _UserMessage extends StatelessWidget {
                                         Container(
                                           width: 2,
                                           height: 18,
-                                          margin: const EdgeInsets.only(
+                                          margin: const EdgeInsetsDirectional.only(
                                             top: 2,
-                                            right: HermesSpace.x2,
+                                            end: HermesSpace.x2,
                                           ),
                                           decoration: BoxDecoration(
                                             color: colors.accent.withValues(
@@ -26992,16 +26992,16 @@ class _UserMessage extends StatelessWidget {
                   if (status case final status?)
                     Flexible(
                       child: Padding(
-                        padding: const EdgeInsets.only(
+                        padding: const EdgeInsetsDirectional.only(
                           top: 3,
-                          left: HermesSpace.x1,
+                          start: HermesSpace.x1,
                         ),
                         child: Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             if (status.sent)
                               Padding(
-                                padding: const EdgeInsets.only(right: 3),
+                                padding: const EdgeInsetsDirectional.only(end: 3),
                                 child: Icon(
                                   HIcons.check_rounded,
                                   key: const ValueKey('user-bubble-sent-check'),
@@ -27908,9 +27908,9 @@ class _AssistantMessage extends StatelessWidget {
       selectable: !isStreaming,
       selectionIdentity: chatSelectionIdentity(metadata),
       askable: true,
-      padding: EdgeInsets.only(
-        left: HermesSpace.x3,
-        right: HermesSpace.x4,
+      padding: EdgeInsetsDirectional.only(
+        start: HermesSpace.x3,
+        end: HermesSpace.x4,
         top: showHeader ? (compact ? 5 : 11) : 0,
         bottom: showFooter ? (compact ? 1 : 3) : 0,
       ),
@@ -28167,7 +28167,7 @@ class _AssistantTechnicalDetailsState
           ),
           if (_expanded)
             Padding(
-              padding: const EdgeInsets.only(left: 22, right: 2, bottom: 6),
+              padding: const EdgeInsetsDirectional.only(start: 22, end: 2, bottom: 6),
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -30027,12 +30027,12 @@ class ChatRefreshStatusOverlay extends StatelessWidget {
       children: [
         Positioned.fill(child: child),
         if (cachedLabel != null)
-          Positioned(
+          PositionedDirectional(
             // Below the error notice when both show: the copy is still the
             // unconfirmed cache whatever the read did.
             top: errorTopInset + (errorMessage == null ? 0 : 52),
-            left: 12,
-            right: 12,
+            start: 12,
+            end: 12,
             child: Center(
               child: Semantics(
                 key: const ValueKey('chat-cached-transcript'),
@@ -30078,10 +30078,10 @@ class ChatRefreshStatusOverlay extends StatelessWidget {
             ),
           ),
         if (loading)
-          Positioned(
+          PositionedDirectional(
             top: 0,
-            left: 0,
-            right: 0,
+            start: 0,
+            end: 0,
             child: Semantics(
               key: const ValueKey('chat-refresh-progress'),
               liveRegion: true,
@@ -30098,10 +30098,10 @@ class ChatRefreshStatusOverlay extends StatelessWidget {
             ),
           ),
         if (errorMessage != null)
-          Positioned(
+          PositionedDirectional(
             top: errorTopInset,
-            left: 12,
-            right: 12,
+            start: 12,
+            end: 12,
             child: Center(
               child: Semantics(
                 key: const ValueKey('chat-refresh-error'),

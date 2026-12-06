@@ -124,8 +124,8 @@ class RoomAvatarTile extends StatelessWidget {
           dimension: inner,
           child: Stack(
             children: [
-              Positioned(left: 0, top: 0, child: cells[0]),
-              Positioned(right: 0, bottom: 0, child: cells[1]),
+              PositionedDirectional(start: 0, top: 0, child: cells[0]),
+              PositionedDirectional(end: 0, bottom: 0, child: cells[1]),
             ],
           ),
         ),

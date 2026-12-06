@@ -697,9 +697,9 @@ class _ChatWorkspaceHostState extends State<ChatWorkspaceHost>
         children: [
           Padding(padding: framePadding, child: panes),
           if (showNavigation)
-            Positioned(
+            PositionedDirectional(
               key: const ValueKey('chat-workspace-navigation'),
-              left: 0,
+              start: 0,
               top: 0,
               bottom: 0,
               width: lead,
@@ -1475,8 +1475,7 @@ class _WorkspacePane extends StatelessWidget {
             Positioned(
               top: ChatWorkspaceTokens.inset,
               right: ChatWorkspaceTokens.inset,
-              child: _ToolsHandle(onTap: showBar),
-            ),
+              child: _ToolsHandle(onTap: showBar)),
         ],
       ),
     );
@@ -2206,8 +2205,8 @@ class _Segment extends StatelessWidget {
                           children: [
                             glyph,
                             if (countPill != null)
-                              Positioned(
-                                right: -10,
+                              PositionedDirectional(
+                                end: -10,
                                 top: -8,
                                 child: countPill,
                               ),
@@ -2315,7 +2314,7 @@ class _PaneActions extends StatelessWidget {
                 clipBehavior: Clip.none,
                 children: [
                   glyph,
-                  Positioned(right: -6, top: -5, child: badge),
+                  PositionedDirectional(end: -6, top: -5, child: badge),
                 ],
               ),
       );
