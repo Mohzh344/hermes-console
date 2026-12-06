@@ -126,7 +126,7 @@ MarkdownStyleSheet compactMarkdownStyleSheet(
     blockquoteDecoration: BoxDecoration(
       border: Border(left: BorderSide(color: colors.divider, width: 2)),
     ),
-    blockquotePadding: const EdgeInsetsDirectional.only(start: 10),
+    blockquotePadding: const EdgeInsets.only(left: 10),
     horizontalRuleDecoration: BoxDecoration(
       border: Border(top: BorderSide(color: colors.divider)),
     ),

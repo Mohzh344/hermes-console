@@ -1823,7 +1823,7 @@ MarkdownStyleSheet assistantMarkdownStyleSheet(
     ),
     blockquotePadding: const EdgeInsets.fromLTRB(10, 2, 0, 2),
     listIndent: _assistantListIndent(context, data, listBullet),
-    listBulletPadding: const EdgeInsetsDirectional.only(end: 6),
+    listBulletPadding: const EdgeInsets.only(right: 6),
     listBullet: listBullet,
     // Tablas legibles: bordes sutiles, cabecera marcada y celdas con aire.
     tableHead: theme.textTheme.bodyMedium?.copyWith(

@@ -37,7 +37,7 @@ class SpringIn extends StatefulWidget {
   final bool animate;
   final double scaleFrom;
   final double rise;
-  final Alignment alignment;
+  final AlignmentGeometry alignment;
 
   @override
   State<SpringIn> createState() => _SpringInState();
