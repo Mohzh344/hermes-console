@@ -70,6 +70,7 @@ bool _shader(WidgetTester tester) => HermesGlassStrip.debugShaderActive(
 void main() {
   setUp(() {
     FrostedBackdropPolicy.blurAllowed.value = true;
+    FrostedBackdropPolicy.opaqueChrome = false;
     FrostedBackdropPolicy.reducedPerformance.value = false;
     FrostedBackdropPolicy.effectCeiling.value = HermesGlassTier.liquid;
     FrostedBackdropPolicy.liquidGpuValidated.value = true;

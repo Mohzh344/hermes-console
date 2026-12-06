@@ -87,6 +87,7 @@ Finder _isolatedBackdrop(Finder owner) => find.descendant(
 );
 
 void main() {
+  FrostedBackdropPolicy.opaqueChrome = false;
   tearDown(() => FrostedBackdropPolicy.reducedPerformance.value = false);
 
   group('dock', () {

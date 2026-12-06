@@ -77,6 +77,13 @@ android {
            applicationIdSuffix = ".qa"
            versionNameSuffix = "-qa"
        }
+       create("perf") {
+           dimension = "distribution"
+           // Rama perf/a16-jank: build de rendimiento instalable junto a la
+           // app de Play sin desinstalarla ni perder sus datos.
+           applicationIdSuffix = ".perf"
+           versionNameSuffix = "-perf"
+       }
    }
 
    buildTypes {

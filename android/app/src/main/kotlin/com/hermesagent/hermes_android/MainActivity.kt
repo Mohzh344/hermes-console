@@ -142,6 +142,23 @@ class MainActivity : FlutterFragmentActivity() {
         pendingShare = parseShareIntent(intent)
         pendingNewSessionLaunch = launchPayload
         pendingExternalDataSyncStop = externalDataSyncStop
+        preferHighestRefreshRate()
+    }
+
+    // Sin un modo preferido, Flutter arranca a 60 Hz aunque el panel llegue
+    // a 90 (flutter/flutter#35162): todo se ve entrecortado aunque cada
+    // frame llegue a tiempo. Se pide el modo más rápido que el panel ofrece.
+    private fun preferHighestRefreshRate() {
+        val modes =
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                display?.supportedModes
+            } else {
+                @Suppress("DEPRECATION") windowManager.defaultDisplay.supportedModes
+            } ?: return
+        val best = modes.maxByOrNull { it.refreshRate } ?: return
+        val attrs = window.attributes
+        attrs.preferredDisplayModeId = best.modeId
+        window.attributes = attrs
     }
 
     override fun onNewIntent(intent: Intent) {

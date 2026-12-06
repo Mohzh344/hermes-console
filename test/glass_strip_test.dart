@@ -121,6 +121,7 @@ Color _fill(WidgetTester tester, Key key) {
 void main() {
   tearDown(() {
     FrostedBackdropPolicy.blurAllowed.value = true;
+    FrostedBackdropPolicy.opaqueChrome = false;
     FrostedBackdropPolicy.reducedPerformance.value = false;
   });
 
@@ -565,6 +566,7 @@ void main() {
       expect(tester.state(find.byKey(const ValueKey('field'))), same(field));
       expect(tester.getRect(find.byKey(_middle)), rect);
       FrostedBackdropPolicy.blurAllowed.value = true;
+      FrostedBackdropPolicy.opaqueChrome = false;
       await tester.pump();
       expect(_filters(tester), hasLength(1));
       expect(text.text, 'a medio escribir');

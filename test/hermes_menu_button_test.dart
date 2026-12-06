@@ -41,6 +41,7 @@ void main() {
 
   void resetPolicy() {
     FrostedBackdropPolicy.blurAllowed.value = true;
+    FrostedBackdropPolicy.opaqueChrome = false;
     FrostedBackdropPolicy.reducedPerformance.value = false;
     FrostedBackdropPolicy.knownHighEnd.value = false;
     FrostedBackdropPolicy.liquidGpuValidated.value = false;

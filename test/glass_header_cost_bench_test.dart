@@ -134,6 +134,7 @@ double _p90(List<double> values) {
 }
 
 void main() {
+  FrostedBackdropPolicy.opaqueChrome = false;
   const frames = 60;
   final results = <_Header, ({double raster, double p90})>{};
 

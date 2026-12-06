@@ -1,0 +1,138 @@
+# SPDX-License-Identifier: GPL-3.0-only
+name: Perf build
+
+# Fork-only workflow (perf/a16-jank): opaque-chrome + high-refresh build for
+# the Galaxy A16 jank investigation (PERF_REPORT.md). Analyze and the sharded
+# test suite gate the APK, mirroring pr-quality.yml. The APK is signed by a
+# CI keystore held in secrets (never committed) and installs beside the Play
+# app via the `perf` flavor (applicationIdSuffix .perf).
+
+on:
+  push:
+    branches: [perf/a16-jank]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: perf-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Analyze
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
+        with:
+          flutter-version: '3.47.1'
+          channel: stable
+          cache: true
+      - run: flutter pub get --enforce-lockfile
+      - run: flutter analyze --fatal-infos
+
+  tests:
+    name: Tests (${{ matrix.shard }})
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
+        with:
+          flutter-version: '3.47.1'
+          channel: stable
+          cache: true
+      - run: flutter pub get --enforce-lockfile
+      - name: Run tests
+        run: |
+          set -Eeuo pipefail
+          mapfile -t files < <(tool/ci/test_shard.sh "${{ matrix.shard }}" 6)
+          echo "shard ${{ matrix.shard }}: ${#files[@]} files"
+          test "${#files[@]}" -gt 0
+          flutter test --concurrency=1 -x opt-in --reporter=expanded "${files[@]}"
+
+  # test/chat_screen_test.dart alone is about a quarter of the suite: split
+  # by test, as in pr-quality.yml.
+  chat_screen_tests:
+    name: Tests (chat screen ${{ matrix.shard }})
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
+        with:
+          flutter-version: '3.47.1'
+          channel: stable
+          cache: true
+      - run: flutter pub get --enforce-lockfile
+      - name: Run tests
+        run: |
+          flutter test --concurrency=1 -x opt-in --reporter=expanded \
+            --total-shards 3 --shard-index "${{ matrix.shard }}" \
+            test/chat_screen_test.dart
+
+  build:
+    name: APK (perf)
+    needs: [check, tests, chat_screen_tests]
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
+        with:
+          flutter-version: '3.47.1'
+          channel: stable
+          cache: true
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - run: flutter pub get --enforce-lockfile
+
+      - name: Restore the CI keystore
+        env:
+          KEYSTORE_BASE64: ${{ secrets.PERF_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.PERF_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.PERF_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.PERF_KEY_PASSWORD }}
+        run: |
+          echo "$KEYSTORE_BASE64" | base64 -d > android/app/perf.keystore
+          {
+            echo "storeFile=perf.keystore"
+            echo "storePassword=$KEYSTORE_PASSWORD"
+            echo "keyAlias=$KEY_ALIAS"
+            echo "keyPassword=$KEY_PASSWORD"
+          } > key.properties
+
+      - name: Build the arm64 release APK
+        run: >-
+          flutter build apk --release --flavor perf
+          --target-platform android-arm64
+
+      - name: Upload the APK
+        uses: actions/upload-artifact@v7.0.0
+        with:
+          name: hermes-console-perf
+          path: build/app/outputs/flutter-apk/app-perf-release.apk
+          if-no-files-found: error

@@ -12,6 +12,7 @@ import 'support/liquid_motion_fixture.dart';
 void main() {
   setUp(() {
     FrostedBackdropPolicy.blurAllowed.value = true;
+    FrostedBackdropPolicy.opaqueChrome = false;
     FrostedBackdropPolicy.reducedPerformance.value = false;
     FrostedBackdropPolicy.knownHighEnd.value = true;
     FrostedBackdropPolicy.liquidGpuValidated.value = true;

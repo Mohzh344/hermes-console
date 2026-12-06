@@ -2441,6 +2441,7 @@ void main() {
     testWidgets('the pinned chip is a piece of the header\'s glass: one '
         'strip, one blur, the transcript behind it', (tester) async {
       FrostedBackdropPolicy.blurAllowed.value = true;
+      FrostedBackdropPolicy.opaqueChrome = false;
       final gateway = _StreamingGateway();
       await pumpChat(tester, gateway, history: longReplyHistory());
       await settle(tester);

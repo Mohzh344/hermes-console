@@ -97,6 +97,7 @@ void main() {
   tearDown(() {
     FrostedBackdropPolicy.reducedPerformance.value = false;
     FrostedBackdropPolicy.blurAllowed.value = true;
+    FrostedBackdropPolicy.opaqueChrome = false;
   });
 
   for (final retainedStrip in [false, true]) {
@@ -485,6 +486,7 @@ void main() {
     expect(_backdropLayers(tester), 0);
     expect(identical(tester.state(find.byType(EditableText)), before), isTrue);
     FrostedBackdropPolicy.blurAllowed.value = true;
+    FrostedBackdropPolicy.opaqueChrome = false;
     await tester.pump();
     expect(_backdropLayers(tester), 1);
     expect(identical(tester.state(find.byType(EditableText)), before), isTrue);

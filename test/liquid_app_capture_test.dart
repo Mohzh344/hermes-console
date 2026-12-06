@@ -91,6 +91,7 @@ void main() {
             tester.view.devicePixelRatio = 1;
             addTearDown(tester.view.reset);
             FrostedBackdropPolicy.blurAllowed.value = true;
+            FrostedBackdropPolicy.opaqueChrome = false;
             FrostedBackdropPolicy.reducedPerformance.value = false;
             FrostedBackdropPolicy.knownHighEnd.value = true;
             FrostedBackdropPolicy.liquidGpuValidated.value =

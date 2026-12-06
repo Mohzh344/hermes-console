@@ -38,6 +38,13 @@ abstract final class FrostedBackdropPolicy {
   /// of before for it (Q9-CRISTAL-DETRAS).
   static final blurAllowed = ValueNotifier<bool>(true);
 
+  /// Rama perf/a16-jank: a petición del dueño el chrome es siempre opaco
+  /// (sin transparencias ni blur en ninguna superficie), así que ninguna
+  /// superficie frost sea lo que sea que el dispositivo informe. El código
+  /// del glass queda intacto y los tests que lo ejercitan lo activan con
+  /// [opaqueChrome] = false.
+  static bool opaqueChrome = true;
+
   /// A physical GPU measurement must precede the expensive effect's
   /// default activation. QA can opt in on the same production widgets;
   /// this never overrides accessibility, battery or the user's dock fill.
@@ -74,6 +81,7 @@ abstract final class FrostedBackdropPolicy {
   /// to [changes] to follow it. One rule for every frosted surface: these
   /// and the header strips (Q9-CRISTAL, `HermesGlassStrip`).
   static bool blursIn(BuildContext context) =>
+      !opaqueChrome &&
       effectCeiling.value != HermesGlassTier.chrome &&
       !MediaQuery.disableAnimationsOf(context) &&
       !MediaQuery.highContrastOf(context) &&

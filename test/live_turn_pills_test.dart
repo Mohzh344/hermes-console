@@ -119,6 +119,7 @@ void main() {
   tearDown(() {
     FrostedBackdropPolicy.reducedPerformance.value = false;
     FrostedBackdropPolicy.blurAllowed.value = true;
+    FrostedBackdropPolicy.opaqueChrome = false;
   });
 
   for (final direction in TextDirection.values) {

@@ -45,6 +45,7 @@ void main() {
     );
     FrostedBackdropPolicy.reducedPerformance.value = false;
     FrostedBackdropPolicy.blurAllowed.value = true;
+    FrostedBackdropPolicy.opaqueChrome = false;
     FrostedBackdropPolicy.effectCeiling.value = HermesGlassTier.liquid;
     await DockPreferencesController.instance.updateGeneral(
       (p) => p.copyWith(style: const DockStyle()),
@@ -54,6 +55,7 @@ void main() {
   tearDown(() {
     FrostedBackdropPolicy.reducedPerformance.value = false;
     FrostedBackdropPolicy.blurAllowed.value = true;
+    FrostedBackdropPolicy.opaqueChrome = false;
     FrostedBackdropPolicy.effectCeiling.value = HermesGlassTier.liquid;
   });
   for (final theme in ['classic-dark', 'console-light']) {
@@ -90,6 +92,7 @@ void main() {
         1,
       );
       FrostedBackdropPolicy.blurAllowed.value = true;
+      FrostedBackdropPolicy.opaqueChrome = false;
       await tester.pumpAndSettle();
       expect(glass()?.tone, isNotNull);
       expect(tester.getRect(fill), rect);

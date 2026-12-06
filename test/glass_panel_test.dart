@@ -59,6 +59,7 @@ int _filters(WidgetTester tester) =>
 void main() {
   tearDown(() {
     FrostedBackdropPolicy.blurAllowed.value = true;
+    FrostedBackdropPolicy.opaqueChrome = false;
     FrostedBackdropPolicy.reducedPerformance.value = false;
   });
 

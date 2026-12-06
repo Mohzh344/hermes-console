@@ -34,6 +34,7 @@ final List<Color> _pages = [
 ];
 
 void main() {
+  FrostedBackdropPolicy.opaqueChrome = false;
   test('the weakest ink is the title badge\'s, over the same tint', () {
     expect(HermesLiquid.badgeTint, HermesTitleBadge.tintOpacity);
     for (final preset in AppTheme.presets) {

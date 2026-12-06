@@ -38,12 +38,14 @@ void main() {
     FrostedBackdropPolicy.liquidGpuValidated.value = false;
     FrostedBackdropPolicy.knownHighEnd.value = true;
     FrostedBackdropPolicy.blurAllowed.value = true;
+    FrostedBackdropPolicy.opaqueChrome = false;
     FrostedBackdropPolicy.reducedPerformance.value = false;
   });
   tearDown(() {
     FrostedBackdropPolicy.liquidGpuValidated.value = originalValidated;
     FrostedBackdropPolicy.knownHighEnd.value = false;
     FrostedBackdropPolicy.blurAllowed.value = true;
+    FrostedBackdropPolicy.opaqueChrome = false;
     FrostedBackdropPolicy.reducedPerformance.value = false;
   });
 
@@ -227,6 +229,7 @@ void main() {
     expect(tester.getRect(find.byKey(fieldKey)), rect);
     expect(text.text, 'borrador');
     FrostedBackdropPolicy.blurAllowed.value = true;
+    FrostedBackdropPolicy.opaqueChrome = false;
     await tester.pump();
     expect(_layers(tester), 1);
     expect(tester.state(find.byKey(fieldKey)), same(state));

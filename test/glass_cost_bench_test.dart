@@ -126,6 +126,7 @@ double _p90(List<double> values) {
 }
 
 void main() {
+  FrostedBackdropPolicy.opaqueChrome = false;
   const frames = 60;
   final results = <_Foot, ({double raster, double p90, double pump})>{};
 
