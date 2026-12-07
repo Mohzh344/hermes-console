@@ -160,6 +160,7 @@ import 'core/widgets/chat/embeds/embed_consent_store.dart';
 import 'core/widgets/frosted_backdrop.dart';
 import 'core/widgets/hermes_notice.dart';
 import 'core/widgets/hermes_premium_ui.dart';
+import 'core/widgets/perf_hud.dart';
 import 'core/widgets/save_to_device_feedback.dart'
     show showSavedDocumentActions;
 import 'core/widgets/startup_handoff.dart';
@@ -3639,7 +3640,11 @@ class HermesAppState extends State<HermesApp> with WidgetsBindingObserver {
                                     child: HermesAmbientBackdrop(
                                       child: BotMotionScope(
                                         child: HermesTapHaptics(
-                                          child: navChild!,
+                                          // HUD de frame times de los builds
+                                          // perf (sin efecto en los demás).
+                                          child: PerfHudHost(
+                                            child: navChild!,
+                                          ),
                                         ),
                                       ),
                                     ),

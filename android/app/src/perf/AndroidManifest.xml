@@ -1,0 +1,9 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <!-- Etiqueta del launcher para distinguir el build Impeller del flavor
+         perfSkia en el experimento A/B de la rama perf/a16-jank. -->
+    <application
+        android:label="Console IMPELLER"
+        tools:replace="android:label">
+    </application>
+</manifest>
