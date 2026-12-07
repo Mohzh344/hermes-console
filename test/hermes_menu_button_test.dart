@@ -14,6 +14,7 @@ import 'package:hermes_android/core/design/hicons.dart';
 /// The three dots of a row or of a header: one button, one menu, the same
 /// everywhere.
 void main() {
+  FrostedBackdropPolicy.opaqueChrome = false;
   const menu = ValueKey('hermes-menu');
 
   int filtersIn(Layer? layer) {

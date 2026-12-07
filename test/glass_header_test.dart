@@ -104,6 +104,7 @@ LinearGradient _scrim(WidgetTester tester) {
 }
 
 void main() {
+  FrostedBackdropPolicy.opaqueChrome = false;
   tearDown(() {
     FrostedBackdropPolicy.blurAllowed.value = true;
     FrostedBackdropPolicy.opaqueChrome = false;

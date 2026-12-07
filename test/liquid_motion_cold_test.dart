@@ -10,6 +10,7 @@ import 'package:hermes_android/core/widgets/frosted_backdrop.dart';
 import 'support/liquid_motion_fixture.dart';
 
 void main() {
+  FrostedBackdropPolicy.opaqueChrome = false;
   setUp(() {
     FrostedBackdropPolicy.blurAllowed.value = true;
     FrostedBackdropPolicy.opaqueChrome = false;

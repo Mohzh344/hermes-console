@@ -119,6 +119,7 @@ Color _fill(WidgetTester tester, Key key) {
 }
 
 void main() {
+  FrostedBackdropPolicy.opaqueChrome = false;
   tearDown(() {
     FrostedBackdropPolicy.blurAllowed.value = true;
     FrostedBackdropPolicy.opaqueChrome = false;

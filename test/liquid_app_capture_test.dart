@@ -75,6 +75,7 @@ Future<List<int>> _frame(
 }
 
 void main() {
+  FrostedBackdropPolicy.opaqueChrome = false;
   tearDown(() {
     FrostedBackdropPolicy.effectCeiling.value = HermesGlassTier.liquid;
     FrostedBackdropPolicy.liquidGpuValidated.value = false;

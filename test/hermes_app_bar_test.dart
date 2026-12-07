@@ -21,6 +21,7 @@ Widget _scaffold(String themeId) => MaterialApp(
 );
 
 void main() {
+  FrostedBackdropPolicy.opaqueChrome = false;
   testWidgets('tema terminal (Dracula) pone el título en MAYÚSCULAS', (
     tester,
   ) async {

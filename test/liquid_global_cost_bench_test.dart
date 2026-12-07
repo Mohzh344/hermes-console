@@ -23,6 +23,7 @@ double _percentile(List<double> source, double q) {
 }
 
 void main() {
+  FrostedBackdropPolicy.opaqueChrome = false;
   final records = <Map<String, Object?>>[];
   final references =
       <(Size, bool), ({String mode, List<Map<String, Object?>> trace})>{};

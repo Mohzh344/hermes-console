@@ -28,6 +28,7 @@ Future<void> _mount(
 }
 
 void main() {
+  FrostedBackdropPolicy.opaqueChrome = false;
   setUp(() {
     FrostedBackdropPolicy.blurAllowed.value = true;
     FrostedBackdropPolicy.opaqueChrome = false;

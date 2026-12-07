@@ -77,6 +77,7 @@ ClipPathLayer _blurClip(WidgetTester tester) => tester.layers
     .singleWhere((layer) => layer.firstChild is BackdropFilterLayer);
 
 void main() {
+  FrostedBackdropPolicy.opaqueChrome = false;
   TestWidgetsFlutterBinding.ensureInitialized();
 
   void phone(WidgetTester tester, [Size size = const Size(400, 800)]) {

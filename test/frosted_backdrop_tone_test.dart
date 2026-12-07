@@ -73,6 +73,7 @@ int _filters(WidgetTester tester) =>
     tester.layers.whereType<BackdropFilterLayer>().length;
 
 void main() {
+  FrostedBackdropPolicy.opaqueChrome = false;
   void resetPolicy() {
     FrostedBackdropPolicy.blurAllowed.value = true;
     FrostedBackdropPolicy.opaqueChrome = false;

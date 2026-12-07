@@ -33,6 +33,7 @@ int _layers(WidgetTester tester) =>
     tester.layers.whereType<BackdropFilterLayer>().length;
 
 void main() {
+  FrostedBackdropPolicy.opaqueChrome = false;
   final originalValidated = FrostedBackdropPolicy.liquidGpuValidated.value;
   setUp(() {
     FrostedBackdropPolicy.liquidGpuValidated.value = false;

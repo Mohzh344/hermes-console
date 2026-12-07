@@ -360,6 +360,7 @@ double _ghost(ByteData shown, ByteData control, int width, RRect mask) {
 }
 
 void main() {
+  FrostedBackdropPolicy.opaqueChrome = false;
   void resetPolicy() {
     FrostedBackdropPolicy.blurAllowed.value = true;
     FrostedBackdropPolicy.opaqueChrome = false;

@@ -3220,6 +3220,7 @@ String chosenModelsInSheet(WidgetTester tester) {
 const _fid22Focus = String.fromEnvironment('FID22_FOCUS');
 
 void main() {
+  FrostedBackdropPolicy.opaqueChrome = false;
   TestWidgetsFlutterBinding.ensureInitialized();
   var secureStore = <String, String>{};
   // Drafts and the outbox are sealed files; their values by key.

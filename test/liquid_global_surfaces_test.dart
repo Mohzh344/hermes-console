@@ -135,6 +135,7 @@ int _layers(WidgetTester tester) =>
     tester.layers.whereType<BackdropFilterLayer>().length;
 
 void main() {
+  FrostedBackdropPolicy.opaqueChrome = false;
   setUp(() {
     FrostedBackdropPolicy.effectCeiling.value = HermesGlassTier.liquid;
     FrostedBackdropPolicy.liquidGpuValidated.value = false;

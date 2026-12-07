@@ -91,6 +91,7 @@ CustomPainter? _rim(WidgetTester tester, int index) => tester
     .foregroundPainter;
 
 void main() {
+  FrostedBackdropPolicy.opaqueChrome = false;
   void resetPolicy() {
     FrostedBackdropPolicy.blurAllowed.value = true;
     FrostedBackdropPolicy.opaqueChrome = false;

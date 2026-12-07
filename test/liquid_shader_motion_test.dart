@@ -68,6 +68,7 @@ bool _shader(WidgetTester tester) => HermesGlassStrip.debugShaderActive(
 );
 
 void main() {
+  FrostedBackdropPolicy.opaqueChrome = false;
   setUp(() {
     FrostedBackdropPolicy.blurAllowed.value = true;
     FrostedBackdropPolicy.opaqueChrome = false;

@@ -116,6 +116,7 @@ String _verb(WidgetTester tester) => tester
     .data!;
 
 void main() {
+  FrostedBackdropPolicy.opaqueChrome = false;
   tearDown(() {
     FrostedBackdropPolicy.reducedPerformance.value = false;
     FrostedBackdropPolicy.blurAllowed.value = true;

@@ -178,6 +178,7 @@ List<Map<String, dynamic>> _history({int turns = 30, String prefix = 'h'}) {
 }
 
 void main() {
+  FrostedBackdropPolicy.opaqueChrome = false;
   TestWidgetsFlutterBinding.ensureInitialized();
   final secureStore = <String, String>{};
 
