@@ -9,6 +9,7 @@ import '../design/box_edge.dart' show HermesBoxEdges;
 import '../theme/glass_look.dart' show GlassMaterial;
 import '../theme/lines.dart';
 import '../design/floating.dart';
+import '../design/glow_policy.dart';
 import '../design/gel_surface.dart';
 import '../design/glass_strip.dart';
 import '../design/liquid_glass.dart';
@@ -898,7 +899,9 @@ class HermesSegmentedControl<T> extends StatelessWidget {
             ? colors.accent.withValues(alpha: 0.6)
             : glass.selectedLine,
       ),
-      boxShadow: glass == null && profile.elevation.resting > 0
+      boxShadow: glass == null &&
+              !HermesGlowPolicy.flat &&
+              profile.elevation.resting > 0
           ? [
               BoxShadow(
                 color: Colors.black.withValues(alpha: 0.13),
@@ -1634,13 +1637,15 @@ class _HermesEditorialBlock extends StatelessWidget {
     return DecoratedBox(
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(22),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.32),
-            blurRadius: 24,
-            offset: const Offset(0, 10),
-          ),
-        ],
+        boxShadow: HermesGlowPolicy.flat
+            ? null
+            : [
+                BoxShadow(
+                  color: Colors.black.withValues(alpha: 0.32),
+                  blurRadius: 24,
+                  offset: const Offset(0, 10),
+                ),
+              ],
       ),
       child: Material(
         color: colors.surface,

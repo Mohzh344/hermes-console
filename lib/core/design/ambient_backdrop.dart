@@ -20,6 +20,7 @@ import '../theme/app_theme.dart';
 import '../theme/glass_look.dart';
 import '../theme/theme_contrast.dart';
 import 'box_edge.dart';
+import 'glow_policy.dart';
 import 'tokens.dart' show HermesGel, HermesType;
 
 /// Whether the app paints its pages over the ambient light at all.
@@ -220,6 +221,12 @@ class _HermesAmbientBackdropState extends State<HermesAmbientBackdrop> {
   Widget build(BuildContext context) {
     if (!HermesAmbient.enabled) return widget.child;
     final colors = Theme.of(context).hermes;
+    // HermesGlowPolicy.flat: the page backdrop is the plain theme background.
+    // The painter's reading veil is the same colour at a partial alpha, so
+    // the flat result equals base+veil; only the painted glow goes away.
+    if (HermesGlowPolicy.flat) {
+      return ColoredBox(color: colors.background, child: widget.child);
+    }
     final flat = MediaQuery.highContrastOf(context) || colors.outlined;
     // No glass (off, a theme whose ink does not read on it, high contrast,
     // Outline) is a flat page: there is no other light to paint.

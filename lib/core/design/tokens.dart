@@ -6,6 +6,7 @@ import '../theme/app_theme.dart';
 import '../theme/box_fill.dart';
 import '../theme/lines.dart';
 import '../theme/theme_contrast.dart';
+import 'glow_policy.dart';
 
 /// Design tokens of spec 080 ("one design system for all of Hermes Console").
 ///
@@ -347,7 +348,11 @@ final class HermesChrome {
       toneMutedInk: ThemeContrast.adjustForContrast(colors.toneInkSecondary, [
         opaque,
       ], minimum: 4.5),
-      shadow: dark
+      // HermesGlowPolicy.flat: no blurred shadows anywhere — the contour of
+      // a floating box is its hairline alone.
+      shadow: HermesGlowPolicy.flat
+          ? const []
+          : dark
           ? [
               BoxShadow(
                 color: black.withValues(alpha: 0.55),
@@ -501,21 +506,31 @@ final class HermesGel {
   /// [dockGlowCertified] on either page.
   static const double dockGlowMidAlpha = 0.14;
 
-  /// The active dock item's glow: [accent] radiating from the bottom edge
-  /// and fading out, with no solid background.
-  static BoxDecoration glow(Color accent, BorderRadius radius) => BoxDecoration(
-    borderRadius: radius,
-    gradient: RadialGradient(
-      center: Alignment.bottomCenter,
-      radius: dockGlowRadius,
-      stops: const [0, 0.5, 1],
-      colors: [
-        accent.withValues(alpha: dockGlowAlpha),
-        accent.withValues(alpha: dockGlowMidAlpha),
-        accent.withValues(alpha: 0),
-      ],
-    ),
-  );
+  /// The active dock item's marker: [accent] radiating from the bottom edge
+  /// and fading out. With [HermesGlowPolicy.flat] there is no radial light:
+  /// the item takes the flat certified veil ([dockGlowCertified]) instead.
+  static BoxDecoration glow(
+    Color accent,
+    BorderRadius radius, {
+    required bool dark,
+  }) => HermesGlowPolicy.flat
+      ? BoxDecoration(
+          borderRadius: radius,
+          color: accent.withValues(alpha: dockGlowCertified(dark)),
+        )
+      : BoxDecoration(
+          borderRadius: radius,
+          gradient: RadialGradient(
+            center: Alignment.bottomCenter,
+            radius: dockGlowRadius,
+            stops: const [0, 0.5, 1],
+            colors: [
+              accent.withValues(alpha: dockGlowAlpha),
+              accent.withValues(alpha: dockGlowMidAlpha),
+              accent.withValues(alpha: 0),
+            ],
+          ),
+        );
 
   static final Expando<HermesGel> _derived = Expando<HermesGel>('HermesGel');
 

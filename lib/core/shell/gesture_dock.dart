@@ -19,6 +19,7 @@ import '../services/ssh_profile_presence.dart';
 import '../theme/app_theme.dart';
 import '../theme/theme_contrast.dart';
 import '../theme/hermes_tokens.dart' show HermesIcon;
+import '../design/glow_policy.dart';
 import '../widgets/dock_style.dart' show resolveDockVisual;
 import '../widgets/frosted_backdrop.dart';
 import 'dock_geometry.dart';
@@ -622,16 +623,20 @@ class _GestureDockState extends State<GestureDock>
           // neither the icons nor anything outside the pill.
           IgnorePointer(
             child: RepaintBoundary(
-              child: CustomPaint(
-                key: const ValueKey('gesture-dock-light'),
-                painter: DockLightPainter(
-                  light: _c.light,
-                  slots: layout.places.length,
-                  color: colors.accent,
-                  rtl: _rtl,
-                  inset: layout.inset,
-                ),
-              ),
+              // HermesGlowPolicy.flat: no accent light wash behind the icons;
+              // the active tab reads by its flat certified veil alone.
+              child: HermesGlowPolicy.flat
+                  ? const SizedBox.expand()
+                  : CustomPaint(
+                      key: const ValueKey('gesture-dock-light'),
+                      painter: DockLightPainter(
+                        light: _c.light,
+                        slots: layout.places.length,
+                        color: colors.accent,
+                        rtl: _rtl,
+                        inset: layout.inset,
+                      ),
+                    ),
             ),
           ),
           Padding(
@@ -793,6 +798,7 @@ class _GestureDockState extends State<GestureDock>
                         decoration: HermesGel.glow(
                           colors.accent,
                           BorderRadius.circular(HermesRadius.tag),
+                          dark: HermesChrome.of(colors).dark,
                         ),
                       ),
                     ),
@@ -842,13 +848,15 @@ class _GestureDockState extends State<GestureDock>
                       dockHandleSize.height / 2,
                     ),
                     border: Border.all(color: colors.divider),
-                    boxShadow: const [
-                      BoxShadow(
-                        color: Color(0x40000000),
-                        blurRadius: 12,
-                        offset: Offset(0, 4),
-                      ),
-                    ],
+                    boxShadow: HermesGlowPolicy.flat
+                        ? null
+                        : const [
+                            BoxShadow(
+                              color: Color(0x40000000),
+                              blurRadius: 12,
+                              offset: Offset(0, 4),
+                            ),
+                          ],
                   ),
                   child: Icon(
                     HIcons.keyboard_arrow_up_rounded,

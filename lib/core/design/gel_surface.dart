@@ -6,6 +6,7 @@ import 'package:flutter/rendering.dart';
 
 import '../theme/app_theme.dart';
 import 'tokens.dart';
+import 'glow_policy.dart';
 
 /// The gel-glass of the buttons ("cristal plastilina"): the one primitive
 /// that gives a round or capsule button its glossy look.
@@ -138,7 +139,7 @@ class _HermesGelSurfaceState extends State<HermesGelSurface> {
       ),
       child: widget.child,
     );
-    if (accent != null && widget.glow && !flat) {
+    if (accent != null && widget.glow && !flat && !HermesGlowPolicy.flat) {
       body = DecoratedBox(
         decoration: ShapeDecoration(
           shape: widget.shape,

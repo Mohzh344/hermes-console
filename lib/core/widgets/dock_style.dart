@@ -386,6 +386,7 @@ class DockBar extends StatelessWidget {
                                     decoration: HermesGel.glow(
                                       indicatorColor ?? colors.accent,
                                       BorderRadius.circular(visual.innerRadius),
+                                      dark: HermesChrome.of(colors).dark,
                                     ),
                                   ),
                                 )),
@@ -455,6 +456,7 @@ class DockBar extends StatelessWidget {
                       decoration: HermesGel.glow(
                         indicatorColor ?? colors.accent,
                         BorderRadius.circular(visual.innerRadius),
+                        dark: HermesChrome.of(colors).dark,
                       ),
                     ),
                   ),

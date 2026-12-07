@@ -6,6 +6,7 @@ import 'gel_surface.dart';
 import 'glass_strip.dart';
 import 'liquid_sheen.dart';
 import 'tokens.dart';
+import 'glow_policy.dart';
 
 /// The one surface of everything that floats in front of the page: header
 /// buttons and pills, the dock, notices, sticky buttons, menus and sheets.
@@ -132,6 +133,7 @@ class HermesFloatingSurface extends StatelessWidget {
   /// A lifted window's shadow, in three layers (ventanas-final-png): the
   /// contact, the middle and the ambient one.
   static List<BoxShadow> _depth(HermesChrome chrome) {
+    if (HermesGlowPolicy.flat) return const [];
     final dark = chrome.dark;
     BoxShadow layer(double alpha, double y, double blur) => BoxShadow(
       color: Colors.black.withValues(alpha: alpha),
@@ -148,7 +150,8 @@ class HermesFloatingSurface extends StatelessWidget {
   /// The glow of a lifted window's top third, painted on its fill and
   /// under its content (REVIEW-Q9-VENT P2-2: over the content it washed
   /// the text of the top third out).
-  static Widget _withGlow(bool lifted, bool dark, Widget child) => lifted
+  static Widget _withGlow(bool lifted, bool dark, Widget child) =>
+      lifted && !HermesGlowPolicy.flat
       ? CustomPaint(
           painter: _LiftedGlow(dark: dark),
           child: child,

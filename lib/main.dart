@@ -10,6 +10,7 @@ import 'package:path_provider/path_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'core/design/ambient_backdrop.dart';
+import 'core/design/glow_policy.dart';
 import 'core/guide/guide_layer.dart';
 import 'core/widgets/artifact_viewer/code_view_prefs.dart';
 import 'core/widgets/chat_row_boundary.dart';
@@ -321,6 +322,10 @@ Future<T?> pushNotificationOwnerRoute<T>(
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  // Rama perf/a16-jank: superficies planas, sin brillos ni sombras con blur
+  // (HermesGlowPolicy), complemento del cristal opaco de
+  // FrostedBackdropPolicy.opaqueChrome.
+  HermesGlowPolicy.flat = true;
   // H8: en release, ninguna línea de log lleva URLs, IPs ni tokens.
   installReleaseLogRedaction();
   silenceDebugPrintInRelease(); // M5

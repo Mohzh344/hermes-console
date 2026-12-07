@@ -16,6 +16,7 @@ import 'package:flutter/services.dart';
 
 import '../theme/app_theme.dart';
 import '../theme/box_fill.dart';
+import '../design/glow_policy.dart';
 import '../design/ambient_backdrop.dart';
 import '../design/box_edge.dart' show HermesBoxEdges;
 import '../design/liquid_sheen.dart';
@@ -292,6 +293,7 @@ abstract final class HermesSoftLight {
     BuildContext context,
     HermesThemeColors colors,
   ) {
+    if (HermesGlowPolicy.flat) return null;
     final glass = HermesGlassLook.of(context);
     return glass != null && glass.dark ? null : shadow(colors);
   }
@@ -786,7 +788,8 @@ class HermesCard extends StatelessWidget {
               ),
           width: components.border.width == 0 ? 1 : components.border.width,
         ),
-        boxShadow: glow || components.effects.usesStaticShadow
+        boxShadow: !HermesGlowPolicy.flat &&
+                (glow || components.effects.usesStaticShadow)
             ? [
                 BoxShadow(
                   color: glow
@@ -1055,7 +1058,9 @@ class HermesPrimaryButton extends StatelessWidget {
                   width: components.border.width,
                 )
               : null,
-          boxShadow: enabled && components.effects.usesStaticShadow
+          boxShadow: enabled &&
+                  !HermesGlowPolicy.flat &&
+                  components.effects.usesStaticShadow
               ? [
                   BoxShadow(
                     color: colors.accent.withValues(alpha: 0.22),

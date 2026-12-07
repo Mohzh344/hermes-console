@@ -13,6 +13,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../design/glow_policy.dart';
 import '../design/tokens.dart' show HermesGel;
 import 'app_theme.dart';
 import 'box_fill.dart';
@@ -287,6 +288,9 @@ class GlassMaterial {
     HermesThemeColors colors,
     GlassLevel requested,
   ) {
+    // HermesGlowPolicy.flat: no glass at all — every consumer falls back to
+    // the solid fills and plain borders of the high-contrast path.
+    if (HermesGlowPolicy.flat) return null;
     if (requested == GlassLevel.off || colors.outlined) return null;
     final byLevel = _cache[colors] ??= {};
     return byLevel.putIfAbsent(requested, () {
