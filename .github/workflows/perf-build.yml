@@ -125,26 +125,14 @@ jobs:
             echo "keyPassword=$KEY_PASSWORD"
           } > key.properties
 
-      # Experimento A/B de renderer en el A16 (Mali-G57): perf corre
-      # Impeller (el default) y perfSkia corre Skia GLES
-      # (EnableImpeller=false en el manifest del flavor). Ambos llevan el HUD
-      # de frame times (PERF_HUD) con la etiqueta del renderer.
-      - name: Build the arm64 release APKs (Impeller + Skia)
-        run: |
-          flutter build apk --release --flavor perf \
-            --target-platform android-arm64 \
-            --dart-define=PERF_HUD=true \
-            --dart-define=PERF_RENDERER_LABEL=IMPELLER
-          flutter build apk --release --flavor perfSkia \
-            --target-platform android-arm64 \
-            --dart-define=PERF_HUD=true \
-            --dart-define=PERF_RENDERER_LABEL=SKIA
+      - name: Build the arm64 release APK
+        run: >-
+          flutter build apk --release --flavor perf
+          --target-platform android-arm64
 
-      - name: Upload the APKs
+      - name: Upload the APK
         uses: actions/upload-artifact@v7.0.0
         with:
           name: hermes-console-perf
-          path: |
-            build/app/outputs/flutter-apk/app-perf-release.apk
-            build/app/outputs/flutter-apk/app-perfSkia-release.apk
+          path: build/app/outputs/flutter-apk/app-perf-release.apk
           if-no-files-found: error

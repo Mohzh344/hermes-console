@@ -84,14 +84,6 @@ android {
            applicationIdSuffix = ".perf"
            versionNameSuffix = "-perf"
        }
-       create("perfSkia") {
-           dimension = "distribution"
-           // Mismo build perf pero con Skia GLES en lugar de Impeller
-           // (AndroidManifest del flavor: EnableImpeller=false), para el
-           // experimento A/B de renderer en el A16 (Mali-G57).
-           applicationIdSuffix = ".perfskia"
-           versionNameSuffix = "-perf-skia"
-       }
    }
 
    buildTypes {
