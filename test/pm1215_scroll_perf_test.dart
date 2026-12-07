@@ -28,7 +28,7 @@ import 'package:hermes_android/core/services/turn_outbox_store.dart';
 import 'package:hermes_android/main.dart';
 import 'package:hermes_android/core/widgets/floating_chat_header.dart';
 import 'package:hermes_android/core/widgets/frosted_backdrop.dart'
-    show FrostedZone;
+    show FrostedBackdropPolicy, FrostedZone;
 
 import 'support/test_api_client.dart';
 
