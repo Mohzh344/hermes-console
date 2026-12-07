@@ -1,5 +1,5 @@
 // The Look & Feel screen: what is shown, that every choice applies at once,
-// «Más temas» and its isolation, accessibility, large text in the nine
+// «Más temas» and its isolation, accessibility, large text in the ten
 // languages and that the free colour picker does not repaint the app while
 // it is dragged.
 import 'dart:ui' show Tristate;
@@ -578,7 +578,7 @@ void main() {
     });
   });
 
-  group('large text in the nine languages', () {
+  group('large text in the ten languages', () {
     for (final locale in Strings.supportedLocales) {
       testWidgets('${locale.languageCode}: 200 % text, list in force', (
         tester,
@@ -615,9 +615,9 @@ void main() {
   });
 
   test(
-    'every Look & Feel string exists, translated, in the nine languages',
+    'every Look & Feel string exists, translated, in the ten languages',
     () {
-      expect(Strings.supportedLocales, hasLength(9));
+      expect(Strings.supportedLocales, hasLength(10));
       // Looked up through the delegates in the screen tests above; here the
       // catalogue's own keys: no language repeats the key or the Spanish text
       // where they must differ.

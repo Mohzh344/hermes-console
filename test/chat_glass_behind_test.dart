@@ -203,6 +203,7 @@ Future<void> _loadFonts() async {
 }
 
 void main() {
+  FrostedBackdropPolicy.opaqueChrome = false;
   TestWidgetsFlutterBinding.ensureInitialized();
   final secureStore = <String, String>{};
   final root = GlobalKey();

@@ -33,6 +33,7 @@ import 'package:hermes_android/core/widgets/dock_style.dart'
 import 'package:hermes_android/l10n/app_localizations.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:hermes_android/core/design/hicons.dart';
+import 'package:hermes_android/core/widgets/frosted_backdrop.dart';
 
 // 360 x 780 dp phone, 24 dp gesture-navigation inset, 30 dp back-gesture
 // edges. QA 9709 (dock-final): the places in one pill (x 47..247, items 64
@@ -183,6 +184,7 @@ double _barOpacity(WidgetTester tester) => tester
 const _popover = ValueKey('gesture-dock-popover');
 
 void main() {
+  FrostedBackdropPolicy.opaqueChrome = false;
   TestWidgetsFlutterBinding.ensureInitialized();
 
   setUp(() {

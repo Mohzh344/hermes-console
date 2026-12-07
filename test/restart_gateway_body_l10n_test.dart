@@ -7,6 +7,7 @@ import 'package:hermes_android/l10n/app_localizations.dart';
 
 const _interruptWord = <String, String>{
   'es': 'Interrumpe',
+  'ar': 'يقطع',
   'en': 'Interrupts',
   'de': 'unterbrochen',
   'fr': 'Interrompt',
@@ -20,6 +21,7 @@ const _interruptWord = <String, String>{
 // These consequences must survive locale merges, not just the verb "interrupt".
 const _requiredConsequences = <String, List<String>>{
   'es': ['turnos en curso', 'este chat', 'volver a enviar'],
+  'ar': ['الأدوار الجارية', 'هذه المحادثة', 'إعادة إرسال'],
   'en': ['running turns', 'this chat', 'resend'],
   'de': ['Laufende Antworten', 'diesem Chat', 'erneut senden'],
   'fr': ['tours en cours', 'ce chat', 'renvoyer'],
@@ -36,6 +38,7 @@ bool _hasRequiredConsequences(String code, String body) =>
 // The old wording that understated the effect.
 const _oldWording = <String, String>{
   'es': 'brevemente',
+  'ar': 'لفترة وجيزة',
   'en': 'Briefly',
   'de': 'kurzzeitig',
   'fr': 'brièvement',

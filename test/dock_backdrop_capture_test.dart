@@ -18,6 +18,7 @@ import 'package:hermes_android/core/theme/app_theme.dart';
 import 'package:hermes_android/core/theme/theme_contrast.dart';
 import 'package:hermes_android/core/widgets/general_dock_shell.dart';
 import 'package:hermes_android/l10n/app_localizations.dart';
+import 'package:hermes_android/core/widgets/frosted_backdrop.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'support/design_shots.dart' show loadDesignFonts;
@@ -136,6 +137,7 @@ Widget _scene(
 );
 
 void main() {
+  FrostedBackdropPolicy.opaqueChrome = false;
   TestWidgetsFlutterBinding.ensureInitialized();
   final prefs = DockPreferencesController.instance;
   setUpAll(loadDesignFonts);

@@ -26,6 +26,7 @@ import 'package:hermes_android/core/theme/app_theme.dart';
 import 'package:hermes_android/core/widgets/markdown_table.dart';
 import 'package:hermes_android/core/widgets/mascot/mascot.dart';
 import 'package:hermes_android/main.dart';
+import 'package:hermes_android/core/widgets/frosted_backdrop.dart';
 import 'support/test_api_client.dart';
 
 class _IdleGateway
@@ -204,6 +205,7 @@ TextStyle? _leafStyle(InlineSpan root, String leafText) {
 }
 
 void main() {
+  FrostedBackdropPolicy.opaqueChrome = false;
   TestWidgetsFlutterBinding.ensureInitialized();
   final secureStore = <String, String>{};
 

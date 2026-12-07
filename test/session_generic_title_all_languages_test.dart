@@ -8,6 +8,7 @@ import 'package:hermes_android/l10n/app_localizations.dart';
 void main() {
   const expected = <String, (String, String, String)>{
     'es': ('Tarea programada', 'Tarea del Kanban', 'Conversación'),
+    'ar': ('مهمة مجدولة', 'مهمة Kanban', 'محادثة'),
     'en': ('Scheduled task', 'Kanban task', 'Conversation'),
     'pt': ('Tarefa agendada', 'Tarefa do Kanban', 'Conversa'),
     'de': ('Geplante Aufgabe', 'Kanban-Aufgabe', 'Unterhaltung'),
@@ -43,10 +44,10 @@ void main() {
     'source': 'chat',
   });
 
-  test('the generic title fixture covers exactly the nine supported languages', () {
+  test('the generic title fixture covers exactly the ten supported languages', () {
     expect(expected.keys.toSet(),
         Strings.supportedLocales.map((locale) => locale.languageCode).toSet());
-    expect(expected.length, 9);
+    expect(expected.length, 10);
   });
 
   for (final entry in expected.entries) {

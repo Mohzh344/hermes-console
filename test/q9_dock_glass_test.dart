@@ -113,6 +113,7 @@ Future<ui.Color> _pixel(WidgetTester tester, Offset at) async {
 }
 
 void main() {
+  FrostedBackdropPolicy.opaqueChrome = false;
   TestWidgetsFlutterBinding.ensureInitialized();
 
   setUp(() {

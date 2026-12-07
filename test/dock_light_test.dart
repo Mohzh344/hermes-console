@@ -19,6 +19,7 @@ import 'package:hermes_android/core/shell/gesture_dock.dart';
 import 'package:hermes_android/core/shell/gesture_dock_state.dart';
 import 'package:hermes_android/core/theme/app_theme.dart';
 import 'package:hermes_android/l10n/app_localizations.dart';
+import 'package:hermes_android/core/widgets/frosted_backdrop.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 GestureDockController get _c => GestureDockController.instance;
@@ -135,6 +136,7 @@ Future<List<(double, double)>> _watch(
 }
 
 void main() {
+  FrostedBackdropPolicy.opaqueChrome = false;
   TestWidgetsFlutterBinding.ensureInitialized();
 
   setUp(() {

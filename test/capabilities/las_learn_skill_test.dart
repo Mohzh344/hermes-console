@@ -460,7 +460,7 @@ void main() {
   });
 
   group('every language, double text', () {
-    testWidgets('the form fits and speaks nine languages', (tester) async {
+    testWidgets('the form fits and speaks ten languages', (tester) async {
       tester.view.physicalSize = const Size(360 * 3, 740 * 3);
       tester.view.devicePixelRatio = 3;
       tester.platformDispatcher.textScaleFactorTestValue = 2;
@@ -498,8 +498,8 @@ void main() {
           }
         }
       }
-      expect(Strings.supportedLocales.length, 9);
-      expect(seen.length, 9);
+      expect(Strings.supportedLocales.length, 10);
+      expect(seen.length, 10);
     });
   });
 

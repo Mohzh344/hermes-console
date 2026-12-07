@@ -479,7 +479,7 @@ void main() {
       }
       // Nine different texts: none fell back to another language.
       expect(seen.length, Strings.supportedLocales.length);
-      expect(Strings.supportedLocales.length, 9);
+      expect(Strings.supportedLocales.length, 10);
     });
   });
 

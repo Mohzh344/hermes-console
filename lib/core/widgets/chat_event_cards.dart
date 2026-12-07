@@ -1559,8 +1559,8 @@ final class MemoryLegendaryPalette {
   }
 
   Shader shader(Rect bounds) => LinearGradient(
-    begin: AlignmentDirectional.centerStart,
-    end: AlignmentDirectional.centerEnd,
+    begin: Alignment.centerLeft,
+    end: Alignment.centerRight,
     colors: [from, Color.lerp(from, to, 0.5)!, to],
   ).createShader(bounds);
 }

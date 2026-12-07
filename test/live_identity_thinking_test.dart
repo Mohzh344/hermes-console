@@ -193,7 +193,7 @@ void main() {
 
   group('the thought row', () {
     test(
-      'says a noun, never the header pill\'s «Pensando», in 9 languages',
+      'says a noun, never the header pill\'s «Pensando», in 10 languages',
       () {
         for (final locale in Strings.supportedLocales) {
           final s = lookupStrings(locale);
@@ -204,7 +204,7 @@ void main() {
             reason: locale.languageCode,
           );
         }
-        expect(Strings.supportedLocales.length, 9);
+        expect(Strings.supportedLocales.length, 10);
       },
     );
 

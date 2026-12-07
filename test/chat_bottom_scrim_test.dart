@@ -490,7 +490,7 @@ void main() {
     expect(rowMount, contains('valueListenable: _bottomBarsExtent'));
     expect(
       rowMount,
-      contains('builder: (context, bars, child) => Positioned('),
+      contains('builder: (context, bars, child) => PositionedDirectional('),
     );
     expect(rowMount, contains('bottom: bars + HermesSpace.x1,'));
     expect(rowMount, contains('child: child!'));
